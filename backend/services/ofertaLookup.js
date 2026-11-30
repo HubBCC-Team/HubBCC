@@ -9,16 +9,13 @@ export async function buscarOfertaPorId(id) {
   });
 }
 
-// Mantem o contrato usado por agendamentos enquanto a ocupacao passa a ser
-// persistida junto com a oferta.
-export function definirVagasOcupadas(id, vagasOcupadas) {
+// Mantem o contrato usado por agendamentos e persiste a ocupacao da oferta.
+export async function definirVagasOcupadas(id, vagasOcupadas) {
   const ofertaId = Number(id);
-  if (!Number.isInteger(ofertaId) || ofertaId <= 0) return;
+  if (!Number.isInteger(ofertaId) || ofertaId <= 0) return null;
 
-  void prisma.oferta
-    .update({
-      where: { id: ofertaId },
-      data: { vagasOcupadas },
-    })
-    .catch((erro) => console.error("Erro ao atualizar vagas da oferta.", erro));
+  return prisma.oferta.update({
+    where: { id: ofertaId },
+    data: { vagasOcupadas },
+  });
 }
