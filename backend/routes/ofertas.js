@@ -1,157 +1,111 @@
-
 import express from "express";
-import { ofertas } from "../data/ofertas.js";
-import {
-  ofertaCriacaoSchema,
-  ofertaAtualizacaoSchema,
-  ofertaFiltrosSchema,
-} from "../schemas/ofertaSchema.js";
+import { z } from "zod";
+import { PrismaClient } from "@prisma/client";
 
 const router = express.Router();
+const prisma = new PrismaClient();
 
-/* ------------------------------- AUXILIARES ------------------------------ */
+const ofertaSchema = z.object({
+  disciplina: z.string().min(1),
+  tipo: z.string().min(1),
+  descricao: z.string().min(1),
+  local: z.string().min(1),
+  vagas: z.coerce.number().int().positive(),
+  horarios: z.array(z.string().min(1)).min(1),
+});
 
-const proximoId = () => ofertas.reduce((maior, o) => Math.max(maior, o.id), 0) + 1;
-const acharOferta = (id) => ofertas.find((o) => o.id === Number(id));
-const naoEncontrada = (res) => res.status(404).json({ mensagem: "Oferta nao encontrada." });
+const getUsuarioId = (req) => req.user?.id ?? req.user?.usuarioId ?? req.usuario?.id;
+const getPerfil = (req) => req.user?.perfil ?? req.user?.tipo ?? req.usuario?.perfil;
+const isAdmin = (req) => getPerfil(req) === "admin";
 
-// Valida com Zod. Devolve os dados limpos, ou responde 400 e devolve null.
-function validar(schema, dados, res) {
-  const resultado = schema.safeParse(dados ?? {});
-  if (resultado.success) return resultado.data;
-  const erros = resultado.error.issues.map((p) => ({
-    campo: p.path.join(".") || null,
-    mensagem: p.message,
-  }));
-  res.status(400).json({ mensagem: erros[0].mensagem, erros });
-  return null;
-}
-
-// "Geovanne Gomes" -> "GG"
-function iniciaisDe(nome = "") {
-  const partes = String(nome).trim().split(/\s+/).filter(Boolean);
-  if (!partes.length) return "";
-  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : "";
-  return (partes[0][0] + ultima).toUpperCase();
-}
-
-// Regra de dono: responde 400/403 e devolve true quando NAO pode continuar.
-function bloqueiaNaoDono(oferta, usuarioId, res) {
-  if (!usuarioId) {
-    res.status(400).json({ mensagem: "Informe o usuario que esta fazendo a alteracao." });
-    return true;
+router.get("/", async (req, res) => {
+  try {
+    const ofertas = await prisma.oferta.findMany({ orderBy: { id: "asc" } });
+    return res.json(ofertas);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensagem: "Erro ao listar ofertas." });
   }
-  if (oferta.monitorId !== Number(usuarioId)) {
-    res.status(403).json({
-      mensagem: "Somente o monitor que cadastrou esta oferta pode altera-la ou cancela-la.",
+});
+
+router.get("/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ mensagem: "ID inválido." });
+
+  try {
+    const oferta = await prisma.oferta.findUnique({ where: { id } });
+    if (!oferta) return res.status(404).json({ mensagem: "Oferta não encontrada." });
+    return res.json(oferta);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensagem: "Erro ao consultar oferta." });
+  }
+});
+
+router.post("/", async (req, res) => {
+  const usuarioId = getUsuarioId(req);
+  if (!usuarioId) return res.status(401).json({ mensagem: "Não autenticado." });
+  if (getPerfil(req) !== "monitor" && !isAdmin(req)) {
+    return res.status(403).json({ mensagem: "Apenas monitores podem criar ofertas." });
+  }
+
+  const parsed = ofertaSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ erros: parsed.error.flatten() });
+
+  try {
+    const oferta = await prisma.oferta.create({
+      data: { ...parsed.data, monitorId: usuarioId },
     });
-    return true;
+    return res.status(201).json(oferta);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensagem: "Erro ao criar oferta." });
   }
-  return false;
-}
-
-/* ---------------------------------- READ --------------------------------- */
-
-// GET /ofertas?busca=&disciplinaId=&tipo=&modalidade=&gratuita=&monitorId=
-router.get("/", (req, res) => {
-  const filtros = validar(ofertaFiltrosSchema, req.query, res);
-  if (!filtros) return;
-
-  const { busca, disciplinaId, tipo, modalidade, gratuita, monitorId } = filtros;
-  let lista = [...ofertas];
-
-  if (busca) {
-    const termo = busca.toLowerCase();
-    lista = lista.filter((o) =>
-      [o.titulo, o.disciplina, o.monitor].some((t) => String(t).toLowerCase().includes(termo))
-    );
-  }
-  if (disciplinaId) lista = lista.filter((o) => o.disciplinaId === Number(disciplinaId));
-  if (tipo) lista = lista.filter((o) => o.tipo === tipo);
-  if (modalidade) lista = lista.filter((o) => o.modalidade === modalidade);
-  if (gratuita === "true") lista = lista.filter((o) => o.gratuita);
-  if (gratuita === "false") lista = lista.filter((o) => !o.gratuita);
-  if (monitorId) lista = lista.filter((o) => o.monitorId === Number(monitorId));
-
-  res.json(lista);
 });
 
-// GET /ofertas/:id
-router.get("/:id", (req, res) => {
-  const oferta = acharOferta(req.params.id);
-  if (!oferta) return naoEncontrada(res);
-  res.json(oferta);
+router.put("/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const usuarioId = getUsuarioId(req);
+  if (!Number.isInteger(id)) return res.status(400).json({ mensagem: "ID inválido." });
+  if (!usuarioId) return res.status(401).json({ mensagem: "Não autenticado." });
+
+  const parsed = ofertaSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ erros: parsed.error.flatten() });
+
+  try {
+    const oferta = await prisma.oferta.findUnique({ where: { id } });
+    if (!oferta) return res.status(404).json({ mensagem: "Oferta não encontrada." });
+    if (!isAdmin(req) && oferta.monitorId !== usuarioId) {
+      return res.status(403).json({ mensagem: "Você não pode alterar esta oferta." });
+    }
+
+    const atualizada = await prisma.oferta.update({ where: { id }, data: parsed.data });
+    return res.json(atualizada);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensagem: "Erro ao atualizar oferta." });
+  }
 });
 
-/* --------------------------------- CREATE -------------------------------- */
+router.delete("/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const usuarioId = getUsuarioId(req);
+  if (!Number.isInteger(id)) return res.status(400).json({ mensagem: "ID inválido." });
+  if (!usuarioId) return res.status(401).json({ mensagem: "Não autenticado." });
 
-// POST /ofertas
-router.post("/", (req, res) => {
-  const monitorId = Number(req.body?.monitorId);
-  if (!Number.isInteger(monitorId) || monitorId <= 0) {
-    return res.status(400).json({ mensagem: "Informe o monitor responsavel." });
+  try {
+    const oferta = await prisma.oferta.findUnique({ where: { id } });
+    if (!oferta) return res.status(404).json({ mensagem: "Oferta não encontrada." });
+    if (!isAdmin(req) && oferta.monitorId !== usuarioId) {
+      return res.status(403).json({ mensagem: "Você não pode excluir esta oferta." });
+    }
+
+    await prisma.oferta.delete({ where: { id } });
+    return res.status(204).send();
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensagem: "Erro ao excluir oferta." });
   }
-  const monitor = String(req.body?.monitor ?? "");
-
-  // O Zod descarta campos controlados pelo servidor (id, vagasOcupadas, nota...).
-  const dados = validar(ofertaCriacaoSchema, req.body, res);
-  if (!dados) return;
-
-  const nova = {
-    ...dados,
-    id: proximoId(),
-    monitorId,
-    monitor,
-    iniciais: iniciaisDe(monitor),
-    vagasOcupadas: 0,
-    nota: 0,
-    totalAvaliacoes: 0,
-  };
-
-  ofertas.push(nova);
-  res.status(201).json(nova);
-});
-
-/* --------------------------------- UPDATE -------------------------------- */
-
-// PUT /ofertas/:id
-router.put("/:id", (req, res) => {
-  const oferta = acharOferta(req.params.id);
-  if (!oferta) return naoEncontrada(res);
-  if (bloqueiaNaoDono(oferta, req.body?.usuarioId, res)) return;
-
-  const dados = validar(ofertaAtualizacaoSchema, req.body, res);
-  if (!dados) return;
-
-  // Nao reduz vagas abaixo das ja ocupadas.
-  if (dados.vagas !== undefined && dados.vagas < oferta.vagasOcupadas) {
-    return res.status(409).json({
-      mensagem: `Ja existem ${oferta.vagasOcupadas} vaga(s) ocupada(s). Nao e possivel reduzir abaixo disso.`,
-    });
-  }
-
-  // Regra de valor considerando o que ja esta salvo.
-  const gratuita = dados.gratuita ?? oferta.gratuita;
-  const valor = dados.valor ?? oferta.valor;
-  if (gratuita) dados.valor = 0;
-  else if (!(valor > 0)) {
-    return res.status(400).json({ mensagem: "Informe o valor por atendimento." });
-  }
-
-  Object.assign(oferta, dados);
-  res.json(oferta);
-});
-
-/* --------------------------------- DELETE -------------------------------- */
-
-// DELETE /ofertas/:id?usuarioId=2
-router.delete("/:id", (req, res) => {
-  const oferta = acharOferta(req.params.id);
-  if (!oferta) return naoEncontrada(res);
-  if (bloqueiaNaoDono(oferta, req.query?.usuarioId, res)) return;
-
-  ofertas.splice(ofertas.indexOf(oferta), 1);
-  res.status(204).send();
 });
 
 export default router;
