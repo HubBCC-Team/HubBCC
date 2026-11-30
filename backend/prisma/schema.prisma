@@ -23,6 +23,7 @@ model Usuario {
   oportunidades Oportunidade[] @relation("OportunidadeCriador")
   agendamentos  Agendamento[]
   atividades    Atividade[]
+  ofertas       Oferta[]
 }
 
 model Oportunidade {
@@ -61,6 +62,35 @@ model Candidatura {
   oportunidade Oportunidade @relation(fields: [oportunidadeId], references: [id], onDelete: Cascade)
 
   @@unique([usuarioId, oportunidadeId])
+}
+
+model Oferta {
+  id               Int      @id @default(autoincrement())
+  disciplinaId     Int?
+  disciplina       String
+  titulo           String
+  assunto          String
+  monitorId        Int
+  monitor          String
+  iniciais         String
+  tipo             String
+  modalidade       String
+  local            String
+  gratuita         Boolean  @default(true)
+  valor            Float    @default(0)
+  vagas            Int
+  vagasOcupadas    Int      @default(0)
+  nota             Float    @default(0)
+  totalAvaliacoes  Int      @default(0)
+  descricao        String
+  horarios         Json
+  criadoEm         DateTime @default(now())
+  atualizadoEm     DateTime @updatedAt
+
+  monitorUsuario Usuario @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+
+  @@index([monitorId])
+  @@index([disciplinaId])
 }
 
 model Agendamento {
