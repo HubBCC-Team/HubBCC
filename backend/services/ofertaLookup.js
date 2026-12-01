@@ -1,21 +1,23 @@
-import { prisma } from "../lib/prisma.js";
+/* ---------------------------------------------------------------------------
+   services/ofertaLookup.js
+   Unico ponto em que Agendamentos/Atendimentos consultam as OFERTAS.
+
+   Hoje as ofertas ainda estao em memoria (data/ofertas.js). Quando a Mina
+   migrar as Ofertas para o Prisma, e so trocar o corpo desta funcao por
+   prisma.oferta.findUnique(...), mantendo o formato devolvido:
+   { id, titulo, disciplina, monitor, monitorId, modalidade, local, vagas }
+--------------------------------------------------------------------------- */
+import { ofertas } from "../data/ofertas.js";
 
 export async function buscarOfertaPorId(id) {
-  const ofertaId = Number(id);
-  if (!Number.isInteger(ofertaId) || ofertaId <= 0) return null;
-
-  return prisma.oferta.findUnique({
-    where: { id: ofertaId },
-  });
+  const oferta = ofertas.find((o) => o.id === Number(id));
+  return oferta ?? null;
 }
 
-// Mantem o contrato usado por agendamentos e persiste a ocupacao da oferta.
-export async function definirVagasOcupadas(id, vagasOcupadas) {
-  const ofertaId = Number(id);
-  if (!Number.isInteger(ofertaId) || ofertaId <= 0) return null;
-
-  return prisma.oferta.update({
-    where: { id: ofertaId },
-    data: { vagasOcupadas },
-  });
+// Mantem o contador exibido em GET /ofertas coerente enquanto as ofertas
+// estao em memoria. Quando migrarem para o Prisma, a Mina pode calcular
+// vagasOcupadas direto com count de agendamentos "Confirmado" e apagar isto.
+export function definirVagasOcupadas(id, ocupadas) {
+  const oferta = ofertas.find((o) => o.id === Number(id));
+  if (oferta) oferta.vagasOcupadas = ocupadas;
 }
