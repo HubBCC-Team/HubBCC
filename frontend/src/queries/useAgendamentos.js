@@ -120,27 +120,21 @@ export function useCancelarAgendamento() {
 }
 
 export function useRegistrarAtendimento() {
-  const qc = useQueryClient();
   const invalidar = useInvalidar();
 
   return useMutation({
     mutationFn: ({
-      id,
+      agendamentoId,
       registro,
     }) =>
       servico.registrarAtendimento(
-        id,
+        agendamentoId,
         registro,
       ),
-    onSuccess: (
-      atualizado,
-      { id },
-    ) => {
-      qc.setQueryData(
-        chaves.agendamentos.detalhe(id),
-        atualizado,
-      );
 
+    onSuccess: () => {
+      // Atualiza as consultas de agendamentos.
+      // O backend já alterou a situação para Realizado.
       invalidar();
     },
   });
@@ -151,13 +145,14 @@ export function useAvaliarAtendimento() {
 
   return useMutation({
     mutationFn: ({
-      id,
+      atendimentoId,
       avaliacao,
     }) =>
       servico.avaliarAtendimento(
-        id,
+        atendimentoId,
         avaliacao,
       ),
+
     onSuccess: () => invalidar(),
   });
 }
