@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { prisma } from "../lib/prisma.js";
 import { autenticar } from "../middlewares/autenticacao.js";
+import { ofertaFiltrosSchema } from "../schemas/ofertaSchema.js";
 
 const router = express.Router();
 
@@ -32,6 +33,12 @@ const ofertaSchema = z.object({
   horarios: z.array(horarioSchema).min(1),
 });
 
+const ofertaAtualizacaoSchema = ofertaSchema
+  .partial()
+  .refine((dados) => Object.keys(dados).length > 0, {
+    message: "Envie ao menos um campo para alterar.",
+  });
+
 const ehAdmin = (usuario) => usuario.perfil === "admin";
 const ehDono = (usuario, oferta) => oferta.monitorId === usuario.id;
 
@@ -48,12 +55,49 @@ function iniciaisDo(nome) {
     .join("");
 }
 
+function idDoFiltro(valor) {
+  if (!valor) return undefined;
+  const id = Number(valor);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
 router.use(autenticar);
 
-// GET /ofertas
-router.get("/", async (_req, res) => {
+// GET /ofertas?busca=&disciplinaId=&tipo=&modalidade=&gratuita=&monitorId=
+router.get("/", async (req, res) => {
+  const resultado = ofertaFiltrosSchema.safeParse(req.query);
+  if (!resultado.success) {
+    return res.status(400).json({ erros: errosDaValidacao(resultado) });
+  }
+
+  const { busca, disciplinaId, tipo, modalidade, gratuita, monitorId } = resultado.data;
+  const disciplinaIdNumerica = idDoFiltro(disciplinaId);
+  const monitorIdNumerico = idDoFiltro(monitorId);
+
+  // A implementacao anterior simplesmente nao encontrava resultados para IDs invalidos.
+  if (disciplinaIdNumerica === null || monitorIdNumerico === null) {
+    return res.json([]);
+  }
+
+  const where = {};
+  if (busca) {
+    where.OR = [
+      { titulo: { contains: busca, mode: "insensitive" } },
+      { disciplina: { contains: busca, mode: "insensitive" } },
+      { monitor: { contains: busca, mode: "insensitive" } },
+    ];
+  }
+  if (disciplinaIdNumerica !== undefined) where.disciplinaId = disciplinaIdNumerica;
+  if (tipo) where.tipo = tipo;
+  if (modalidade) where.modalidade = modalidade;
+  if (gratuita !== undefined) where.gratuita = gratuita === "true";
+  if (monitorIdNumerico !== undefined) where.monitorId = monitorIdNumerico;
+
   try {
-    const ofertas = await prisma.oferta.findMany({ orderBy: { id: "asc" } });
+    const ofertas = await prisma.oferta.findMany({
+      where,
+      orderBy: { id: "asc" },
+    });
     return res.json(ofertas);
   } catch (erro) {
     console.error(erro);
@@ -89,10 +133,17 @@ router.post("/", async (req, res) => {
     return res.status(400).json({ erros: errosDaValidacao(resultado) });
   }
 
+  const dados = resultado.data;
+  if (dados.gratuita) {
+    dados.valor = 0;
+  } else if (!(dados.valor > 0)) {
+    return res.status(400).json({ mensagem: "Informe o valor por atendimento." });
+  }
+
   try {
     const oferta = await prisma.oferta.create({
       data: {
-        ...resultado.data,
+        ...dados,
         monitorId: req.usuario.id,
         monitor: req.usuario.nome,
         iniciais: iniciaisDo(req.usuario.nome),
@@ -112,7 +163,7 @@ router.put("/:id", async (req, res) => {
     return res.status(400).json({ mensagem: "ID invalido." });
   }
 
-  const resultado = ofertaSchema.safeParse(req.body);
+  const resultado = ofertaAtualizacaoSchema.safeParse(req.body);
   if (!resultado.success) {
     return res.status(400).json({ erros: errosDaValidacao(resultado) });
   }
@@ -124,9 +175,25 @@ router.put("/:id", async (req, res) => {
       return res.status(403).json({ mensagem: "Voce nao pode alterar esta oferta." });
     }
 
+    const dados = resultado.data;
+
+    if (dados.vagas !== undefined && dados.vagas < oferta.vagasOcupadas) {
+      return res.status(409).json({
+        mensagem: `Ja existem ${oferta.vagasOcupadas} vaga(s) ocupada(s). Nao e possivel reduzir abaixo disso.`,
+      });
+    }
+
+    const gratuita = dados.gratuita ?? oferta.gratuita;
+    const valor = dados.valor ?? oferta.valor;
+    if (gratuita) {
+      dados.valor = 0;
+    } else if (!(valor > 0)) {
+      return res.status(400).json({ mensagem: "Informe o valor por atendimento." });
+    }
+
     const atualizada = await prisma.oferta.update({
       where: { id },
-      data: resultado.data,
+      data: dados,
     });
     return res.json(atualizada);
   } catch (erro) {
