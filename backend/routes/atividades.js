@@ -181,7 +181,7 @@ router.post("/", autenticar, tratarUploadComprovante, async (req, res) => {
     return;
   }
 
-  if (!req.file && !dados.comprovante) {
+  if (!req.file) {
     return res
       .status(400)
       .json({ mensagem: "Anexe o comprovante da atividade." });

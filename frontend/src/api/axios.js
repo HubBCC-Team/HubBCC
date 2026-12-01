@@ -18,9 +18,6 @@ const URL_BASE =
 export const api = axios.create({
   baseURL: URL_BASE,
   timeout: 10000,
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 /* ------------------------- INTERCEPTOR DE REQUEST ------------------------ */
