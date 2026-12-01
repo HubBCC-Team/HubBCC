@@ -1,3 +1,4 @@
+
 # HubBCC
 
 **Plataforma de apoio e desenvolvimento acadêmico** para o curso de Bacharelado em Ciência da Computação.
@@ -18,13 +19,13 @@ O HubBCC é uma aplicação web que reúne, em um único ambiente, oportunidades
 8. [Telas e rotas](#8-telas-e-rotas)
 9. [Casos de uso e funcionalidades](#9-casos-de-uso-e-funcionalidades)
 10. [Modelo de dados](#10-modelo-de-dados)
-11. [Backend mockado com JSON Server](#11-backend-mockado-com-json-server)
+11. [Backend e API REST](#11-backend-e-api-rest)
 12. [TanStack Query](#12-tanstack-query)
 13. [Formulários e validação](#13-formulários-e-validação)
 14. [Design e responsividade](#14-design-e-responsividade)
 15. [Controle de acesso](#15-controle-de-acesso)
 16. [Convenções de código](#16-convenções-de-código)
-17. [Situação atual do projeto](#17-situação-atual-do-projeto)
+17. [Situação atual do projeto e testes](#17-situação-atual-do-projeto-e-testes)
 18. [Documentação](#18-documentação)
 19. [Equipe](#19-equipe)
 
@@ -32,9 +33,7 @@ O HubBCC é uma aplicação web que reúne, em um único ambiente, oportunidades
 
 ## 1. O problema e a proposta
 
-Durante a graduação, os alunos têm acesso a diferentes oportunidades acadêmicas, como iniciação científica, projetos de extensão, monitorias, eventos e grupos de pesquisa.
-
-Entretanto, essas informações costumam estar distribuídas entre diversos canais, como e-mails, grupos de mensagens, redes sociais e páginas de departamentos.
+Durante a graduação, os alunos têm acesso a diferentes oportunidades acadêmicas, como iniciação científica, projetos de extensão, monitorias, eventos e grupos de pesquisa. Entretanto, essas informações costumam estar distribuídas entre diversos canais, como e-mails, grupos de mensagens, redes sociais e páginas de departamentos.
 
 Além disso:
 
@@ -47,42 +46,22 @@ O **HubBCC** busca centralizar esses recursos.
 
 | Necessidade | Solução no HubBCC |
 | --- | --- |
-| Encontrar oportunidades acadêmicas | catálogo centralizado com filtros e candidaturas |
-| Acompanhar candidaturas | consulta da situação e possibilidade de cancelamento |
-| Encontrar ajuda em disciplinas | ofertas de monitoria e tutoria |
-| Oferecer apoio acadêmico | criação e gerenciamento de ofertas |
-| Reservar atendimento | agendamento de horários disponíveis |
-| Acompanhar horas complementares | registro de atividades e cálculo de progresso |
+| Encontrar oportunidades acadêmicas | Catálogo com filtros e candidaturas |
+| Acompanhar candidaturas | Consulta da situação e cancelamento |
+| Encontrar ajuda em disciplinas | Ofertas de monitoria e tutoria |
+| Oferecer apoio acadêmico | Criação e gerenciamento de ofertas |
+| Reservar atendimento | Agendamento de horários disponíveis |
+| Acompanhar horas complementares | Registro de atividades e cálculo de progresso |
 | Gerenciar disciplinas | CRUD administrativo de disciplinas |
 
 ### Fluxo geral
 
 ```text
-Cadastro
-   ↓
-Login
-   ↓
-Explorar oportunidades
-   ↓
-Realizar candidatura
-   ↓
-Acompanhar situação
+Cadastro → Login → Oportunidades → Candidatura → Acompanhamento
 
-Aluno busca apoio
-   ↓
-Consulta monitorias/tutorias
-   ↓
-Realiza agendamento
-   ↓
-Atendimento
-   ↓
-Registro e avaliação
+Consulta de monitorias/tutorias → Agendamento → Atendimento → Avaliação
 
-Aluno participa de atividades
-   ↓
-Registra atividade complementar
-   ↓
-Acompanha total de horas
+Registro de atividade complementar → Envio de comprovante → Acompanhamento de horas
 ```
 
 ---
@@ -91,304 +70,281 @@ Acompanha total de horas
 
 | Camada | Tecnologia | Uso |
 | --- | --- | --- |
-| Interface | React 19 | componentes funcionais e hooks |
-| Linguagem | JavaScript ES6+ | módulos, async/await, destructuring e demais recursos modernos |
-| Build | Vite 8 | ambiente de desenvolvimento e build |
-| Estilo | Tailwind CSS v4 | layout, componentes e responsividade |
-| Roteamento | React Router DOM v7 | navegação e rotas protegidas |
-| Requisições HTTP | Axios | comunicação com a API |
-| Cache e estado remoto | TanStack Query v5 | consultas, mutations e invalidação de cache |
-| Formulários | React Hook Form | gerenciamento dos principais formulários |
-| Validação | Zod + @hookform/resolvers | validação de dados dos formulários |
-| Backend mockado | JSON Server | API REST e persistência local |
-| Ícones | Lucide React / Phosphor Icons | elementos visuais |
-| Qualidade | ESLint | análise estática do código |
-| Execução paralela | concurrently | inicialização conjunta da API e do frontend |
+| Interface | React 19 | Componentes funcionais e hooks |
+| Linguagem | JavaScript ES6+ | Módulos, async/await e recursos modernos |
+| Build | Vite 8 | Desenvolvimento e build de produção |
+| Estilo | Tailwind CSS v4 | Layout e responsividade |
+| Roteamento | React Router DOM v7 | Navegação e rotas protegidas |
+| HTTP | Axios | Comunicação com a API |
+| Estado remoto | TanStack Query v5 | Consultas, mutations e cache |
+| Formulários | React Hook Form | Gerenciamento de formulários |
+| Validação | Zod e @hookform/resolvers | Validação no frontend e backend |
+| Backend | Node.js e Express | API REST e regras de negócio |
+| ORM | Prisma | Acesso e migrations do banco |
+| Banco de dados | PostgreSQL | Persistência relacional |
+| Autenticação | JWT e bcryptjs | Sessões, tokens e hash de senhas |
+| Upload | Multer | Recebimento de comprovantes multipart/form-data |
+| Ícones | Lucide React e Phosphor Icons | Elementos visuais |
+| Qualidade | ESLint | Análise estática |
+| Testes E2E | Playwright | Automação de fluxos da interface |
+
+O JSON Server foi utilizado na etapa inicial de desenvolvimento do frontend. Os scripts e arquivos do mock permanecem no projeto, mas a execução da versão integrada utiliza o backend Express e o PostgreSQL.
 
 ---
 
 ## 3. Requisitos da disciplina
 
-O projeto utiliza as tecnologias solicitadas para a implementação do frontend e integração com backend mockado.
-
 | Requisito | Implementação |
 | --- | --- |
-| React | componentes funcionais e hooks em `src/` |
-| ES6+ | utilizado em toda a aplicação |
+| React | Componentes funcionais e hooks em `frontend/src/` |
+| ES6+ | Utilizado em toda a aplicação |
 | Framework de estilização | Tailwind CSS v4 |
-| Responsividade | breakpoints responsivos do Tailwind |
-| React Hook Form | formulários estruturados da aplicação |
-| Zod | schemas em `src/schemas/` |
-| TanStack Query | hooks em `src/queries/` |
-| JSON Server | `server/server.js` + `db.json` |
-| Dados iniciais | `server/db.seed.json` |
-| API HTTP | Axios centralizado em `src/api/axios.js` |
+| Responsividade | Breakpoints do Tailwind |
+| React Hook Form | Principais formulários |
+| Zod | Schemas de validação |
+| TanStack Query | Hooks em `frontend/src/queries/` |
+| Backend mockado | JSON Server na etapa inicial de desenvolvimento |
+| API HTTP | Axios centralizado em `frontend/src/api/axios.js` |
+| Integração com backend | Express, Prisma e PostgreSQL |
+| Testes automatizados | Playwright em `frontend/tests/` |
 
 ---
 
 ## 4. Como executar
 
+As instruções abaixo são destinadas à **versão integrada** do HubBCC. Execute o backend e o frontend em terminais separados.
+
 ### Pré-requisitos
 
-- **Node.js 20.19 ou superior**
-- npm
-
-Para verificar as versões:
+- Node.js em versão compatível com Vite e Prisma 7 (recomenda-se Node.js 22.12 ou superior da linha LTS);
+- npm;
+- PostgreSQL instalado ou acesso a uma instância PostgreSQL;
+- Git, caso seja necessário clonar o repositório.
 
 ```bash
 node --version
 npm --version
 ```
 
-### Instalação
+### 4.1. Obter o projeto
 
-Na raiz do repositório:
+```bash
+git clone https://github.com/HubBCC-Team/HubBCC.git
+cd HubBCC
+```
+
+### 4.2. Configurar o banco e o backend
+
+Crie um banco PostgreSQL para a aplicação (por exemplo, `hubbcc`) e confirme que o servidor de banco de dados está acessível.
+
+Na raiz do projeto:
+
+```bash
+cd backend
+npm install
+```
+
+Crie um arquivo `.env` dentro de `backend/`, com as seguintes variáveis:
+
+```dotenv
+DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/hubbcc?schema=public"
+JWT_SECRET="SUBSTITUA_POR_UM_SEGREDO_ALEATORIO"
+JWT_REFRESH_SECRET="SUBSTITUA_POR_OUTRO_SEGREDO_ALEATORIO"
+JWT_EXPIRES_IN="1h"
+JWT_REFRESH_EXPIRES_IN="7d"
+PORT=3001
+```
+
+Substitua `USUARIO`, `SENHA` e o nome do banco pelas credenciais da sua instalação. Utilize segredos fortes e diferentes para os dois tokens. Os valores acima são apenas exemplos; não publique credenciais reais nem o arquivo `.env` no GitHub.
+
+### 4.3. Aplicar as migrations e gerar o Prisma Client
+
+Ainda na pasta `backend/`:
+
+```bash
+npx prisma migrate deploy
+npx prisma migrate status
+npx prisma generate
+```
+
+Caso a CLI não localize automaticamente a configuração do Prisma, o arquivo de configuração versionado é `prisma7.config.ts`. Nesse caso, indique-o explicitamente nos comandos:
+
+```bash
+npx prisma migrate deploy --config prisma7.config.ts
+npx prisma migrate status --config prisma7.config.ts
+npx prisma generate --config prisma7.config.ts
+```
+
+O `migrate deploy` aplica as migrations existentes. Não é necessário criar novas migrations nem resetar o banco para executar a aplicação.
+
+### 4.4. Iniciar o backend (terminal 1)
+
+Na pasta `backend/`:
+
+```bash
+node server.js
+```
+
+O endereço padrão é `http://localhost:3001`. Ao acessá-lo, a API retorna uma mensagem indicando que está funcionando.
+
+Mantenha esse terminal aberto.
+
+### 4.5. Iniciar o frontend (terminal 2)
+
+Abra outro terminal na raiz do projeto:
 
 ```bash
 cd frontend
 npm install
-```
-
-### Executar frontend e backend juntos
-
-```bash
-npm run dev:all
-```
-
-Serviços utilizados:
-
-| Serviço | Endereço |
-| --- | --- |
-| Frontend | `http://localhost:5173` |
-| API | `http://localhost:3001` |
-
-### Executar separadamente
-
-Terminal 1:
-
-```bash
-npm run server
-```
-
-Terminal 2:
-
-```bash
 npm run dev
 ```
 
-### Scripts disponíveis
+Acesse `http://localhost:5173` no navegador.
+
+Por padrão, o Axios utiliza `http://localhost:3001` como endereço da API. Se for necessário alterar esse endereço, crie um arquivo `frontend/.env`:
+
+```dotenv
+VITE_API_URL=http://localhost:3001
+```
+
+| Serviço | Endereço padrão |
+| --- | --- |
+| Frontend | http://localhost:5173 |
+| Backend Express | http://localhost:3001 |
+| PostgreSQL | localhost:5432 (conforme configuração) |
+
+> No PowerShell do Windows, caso a execução de `npm.ps1` ou `npx.ps1` seja bloqueada, utilize `npm.cmd` e `npx.cmd` nos respectivos comandos. Não é necessário desativar a segurança do sistema.
+
+### 4.6. Scripts do frontend
 
 | Comando | Função |
 | --- | --- |
-| `npm run dev` | inicia somente o Vite |
-| `npm run server` | inicia somente o JSON Server |
-| `npm run dev:all` | inicia frontend e backend juntos |
-| `npm run db:reset` | restaura os dados iniciais |
-| `npm run build` | gera a build de produção |
-| `npm run preview` | executa localmente a build |
-| `npm run lint` | executa o ESLint |
+| `npm run dev` | Inicia o Vite |
+| `npm run build` | Gera o build de produção em `dist/` |
+| `npm run preview` | Visualiza o build localmente |
+| `npm run lint` | Executa o ESLint |
+| `npm run test:e2e` | Executa os testes Playwright |
+| `npm run server` | Inicia o JSON Server da etapa anterior |
+| `npm run dev:all` | Inicia o frontend com o mock antigo |
+| `npm run db:reset` | Restaura o `db.json` do mock antigo |
 
-### Restaurar o banco inicial
-
-```bash
-npm run db:reset
-```
-
-O comando copia novamente os dados de:
-
-```text
-frontend/server/db.seed.json
-```
-
-para:
-
-```text
-frontend/db.json
-```
+**Importante:** os três últimos scripts não inicializam nem restauram o PostgreSQL. Para testar a integração atual, utilize `node server.js` dentro de `backend/` e `npm run dev` dentro de `frontend/`. Não execute os dois backends na mesma porta.
 
 ---
 
 ## 5. Contas de teste
 
-O banco inicial possui usuários para os três perfis do sistema.
+Na versão integrada, os usuários são armazenados no PostgreSQL e as senhas são armazenadas como hashes.
 
-| Perfil | E-mail | Senha |
-| --- | --- | --- |
-| Aluno | `aluno@hubbcc.br` | `123456` |
-| Monitor | `monitor@hubbcc.br` | `123456` |
-| Administrador | `admin@hubbcc.br` | `123456` |
+Para testar o perfil de aluno em um banco novo, utilize a tela de cadastro em `/cadastro` e, em seguida, faça login com as credenciais cadastradas. O cadastro público cria usuários com perfil `aluno`.
 
-Os dados utilizados durante a execução são persistidos em:
+Os perfis `monitor` e `admin` devem ser disponibilizados previamente na base de demonstração pela equipe responsável. A aplicação de migrations, por si só, não garante a existência dessas contas.
 
-```text
-frontend/db.json
-```
-
-Portanto, cadastros, alterações e exclusões permanecem salvos enquanto o banco não for restaurado.
+As credenciais de demonstração documentadas na etapa com JSON Server não devem ser consideradas automaticamente válidas na base PostgreSQL.
 
 ---
 
 ## 6. Arquitetura
 
-O frontend está organizado em camadas.
-
 ```text
-PAGES
+PAGES (React)
   ↓
-QUERIES
+QUERIES (TanStack Query)
   ↓
 SERVICES
   ↓
-AXIOS
+AXIOS (HTTP / JWT)
   ↓
-JSON SERVER
+EXPRESS (rotas / middlewares / validação)
   ↓
-db.json
+PRISMA
+  ↓
+POSTGRESQL
 ```
 
 ### Pages
 
-As páginas representam as telas da aplicação.
-
-```text
-src/pages/
-```
-
-Elas utilizam componentes, hooks e queries para montar a interface.
+As páginas em `frontend/src/pages/` utilizam componentes, hooks e queries para montar a interface.
 
 ### Queries
 
-A camada:
-
-```text
-src/queries/
-```
-
-centraliza os hooks do TanStack Query.
-
-Ela é responsável por:
-
-- buscar dados;
-- executar mutations;
-- controlar loading e erro;
-- manter cache;
-- invalidar consultas após alterações.
+A camada `frontend/src/queries/` centraliza os hooks do TanStack Query, responsáveis por consultas, mutations, controle de carregamento e erros, cache e invalidação de consultas.
 
 ### Services
 
-A camada:
+A camada `frontend/src/service/` concentra as requisições HTTP, como:
 
-```text
-src/service/
-```
-
-contém as funções responsáveis pelas requisições HTTP.
-
-Exemplos:
-
-```text
-authService.js
-oportunidadeService.js
-apoioService.js
-agendamentoService.js
-atividadeService.js
-```
+- `authService.js`;
+- `oportunidadeService.js`;
+- `apoioService.js`;
+- `agendamentoService.js`;
+- `atividadeService.js`.
 
 ### Axios
 
-A configuração da comunicação HTTP fica centralizada em:
+A instância centralizada em `frontend/src/api/axios.js` adiciona o token às requisições autenticadas, trata a renovação da sessão e permite que o tipo de conteúdo seja definido conforme o payload enviado, incluindo arquivos multipart.
 
-```text
-src/api/axios.js
-```
+### Backend
 
-As páginas não precisam criar novas instâncias do Axios.
+O Express recebe as requisições, verifica autenticação e autorização, valida os dados e executa as regras de negócio. O Prisma realiza o acesso ao PostgreSQL.
 
-### JSON Server
-
-O backend acadêmico é executado por:
-
-```text
-frontend/server/server.js
-```
-
-e utiliza:
-
-```text
-frontend/db.json
-```
-
-como banco persistente.
+Os comprovantes são armazenados no sistema de arquivos do backend, enquanto seus metadados ficam no banco.
 
 ---
 
 ## 7. Estrutura de pastas
 
+Estrutura resumida, com os principais diretórios da versão integrada:
+
 ```text
-frontend/
-│
-├── server/
+HubBCC/
+├── backend/
+│   ├── app.js
 │   ├── server.js
-│   └── db.seed.json
-│
-├── db.json
-│
-├── public/
-│
-├── src/
-│   ├── api/
-│   │   └── axios.js
-│   │
-│   ├── assets/
-│   │
-│   ├── components/
-│   │   ├── layout/
-│   │   ├── rotas/
-│   │   └── ui/
-│   │
-│   ├── contexts/
-│   │
-│   ├── hooks/
-│   │   └── usePermissao.js
-│   │
 │   ├── lib/
-│   │   └── queryClient.js
-│   │
-│   ├── pages/
-│   │   ├── agendamentos/
-│   │   ├── apoio/
-│   │   ├── atividades/
-│   │   ├── cadastro/
-│   │   ├── disciplinas/
-│   │   ├── home/
-│   │   ├── landing/
-│   │   ├── login/
-│   │   ├── oportunidades/
-│   │   ├── perfil/
-│   │   └── recuperarSenha/
-│   │
-│   ├── queries/
-│   │
+│   │   └── prisma.js
+│   ├── middlewares/
+│   ├── routes/
 │   ├── schemas/
-│   │
-│   ├── service/
-│   │
-│   ├── utils/
-│   │
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-│
-├── .env.example
-├── eslint.config.js
-├── index.html
-├── package.json
-└── vite.config.js
+│   ├── services/
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── migrations/
+│   ├── prisma7.config.ts
+│   ├── uploads/
+│   └── package.json
+├── frontend/
+│   ├── server/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   ├── rotas/
+│   │   │   └── ui/
+│   │   ├── contexts/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   ├── queries/
+│   │   ├── schemas/
+│   │   ├── service/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── tests/
+│   ├── playwright.config.js
+│   ├── package.json
+│   └── vite.config.js
+├── documents/
+└── README.md
 ```
 
-Os mocks antigos em `src/mocks` foram removidos após a migração definitiva para JSON Server.
+A pasta `frontend/server/` contém o backend mockado utilizado na etapa inicial do projeto.
 
-Arquivos vazios ou não utilizados também foram removidos durante a limpeza final do projeto.
+A pasta `backend/uploads/` é criada localmente para armazenamento dos comprovantes enviados pelos usuários.
 
 ---
 
@@ -434,7 +390,9 @@ Arquivos vazios ou não utilizados também foram removidos durante a limpeza fin
 | Tela | Rota |
 | --- | --- |
 | Acesso não autorizado | `/sem-acesso` |
-| Página não encontrada | demais rotas inválidas |
+| Página não encontrada | Demais rotas inválidas |
+
+A existência de uma tela ou rota não implica que todos os fluxos tenham sido validados na integração.
 
 ---
 
@@ -444,106 +402,39 @@ A prototipagem inicial definiu **20 casos de uso**.
 
 Durante o refinamento da prototipagem e a construção da Matriz CRUD, foram identificadas **9 funcionalidades adicionais**, totalizando **29 operações previstas no escopo refinado**.
 
-### Oportunidades acadêmicas
-
-| Funcionalidade | Situação |
+| Módulo | Funcionalidades previstas e implementadas no escopo |
 | --- | --- |
-| Cadastrar oportunidade acadêmica | Implementado |
-| Consultar oportunidades acadêmicas | Implementado |
-| Filtrar oportunidades | Implementado |
-| Alterar oportunidade acadêmica | Implementado |
-| Encerrar oportunidade acadêmica | Implementado |
-| Excluir oportunidade acadêmica | Implementado |
+| Oportunidades acadêmicas | Cadastrar, consultar, filtrar, alterar, encerrar e excluir oportunidades |
+| Candidaturas | Realizar, consultar, avaliar e cancelar candidaturas |
+| Apoio acadêmico | Criar, consultar, filtrar, alterar e cancelar ofertas |
+| Agendamentos | Realizar, consultar, reagendar e cancelar agendamentos; registrar e avaliar atendimentos |
+| Atividades complementares | Registrar, consultar, alterar e excluir atividades; acompanhar horas e visualizar comprovantes |
+| Disciplinas | Cadastrar, consultar, alterar e excluir disciplinas |
 
-A exclusão definitiva remove também as candidaturas vinculadas à oportunidade.
+A exclusão definitiva de uma oportunidade remove as candidaturas vinculadas.
 
-### Candidaturas
+O controle de vagas e conflitos é tratado pelo backend de agendamentos.
 
-| Funcionalidade | Situação |
-| --- | --- |
-| Realizar candidatura | Implementado |
-| Consultar candidaturas | Implementado |
-| Avaliar candidatura | Implementado |
-| Cancelar candidatura | Implementado |
+O gerenciamento de disciplinas é restrito ao administrador.
 
-A avaliação permite aprovar ou reprovar candidaturas associadas a uma oportunidade.
-
-### Apoio acadêmico
-
-| Funcionalidade | Situação |
-| --- | --- |
-| Criar oferta de apoio acadêmico | Implementado |
-| Consultar ofertas de apoio | Implementado |
-| Filtrar ofertas | Implementado |
-| Alterar oferta | Implementado |
-| Cancelar oferta | Implementado |
-
-### Agendamentos
-
-| Funcionalidade | Situação |
-| --- | --- |
-| Realizar agendamento | Implementado |
-| Consultar agendamentos | Implementado |
-| Reagendar atendimento | Implementado |
-| Registrar realização do atendimento | Implementado |
-| Avaliar atendimento | Implementado |
-| Cancelar agendamento | Implementado |
-
-Ao cancelar um agendamento confirmado, a vaga correspondente volta a ficar disponível.
-
-### Atividades complementares
-
-| Funcionalidade | Situação |
-| --- | --- |
-| Registrar atividade complementar | Implementado |
-| Consultar atividades e horas | Implementado |
-| Alterar atividade complementar | Implementado |
-| Excluir atividade complementar | Implementado |
-
-### Disciplinas
-
-| Funcionalidade | Situação |
-| --- | --- |
-| Cadastrar disciplina | Implementado |
-| Consultar disciplinas | Implementado |
-| Alterar disciplina | Implementado |
-| Excluir disciplina | Implementado |
-
-O gerenciamento de disciplinas é disponibilizado ao perfil de administrador.
+Os resultados da validação da integração estão descritos na seção 17.
 
 ---
 
 ## 10. Modelo de dados
 
-As coleções principais utilizadas no `db.json` são:
+O modelo relacional está definido em `backend/prisma/schema.prisma`.
 
-```text
-usuarios
-disciplinas
-oportunidades
-candidaturas
-ofertas
-agendamentos
-atividades
-config
-```
-
-### Usuário
-
-```js
-{
-  id,
-  nome,
-  email,
-  senha,
-  perfil,
-  matricula,
-  curso,
-  periodo,
-  telefone,
-  iniciais
-}
-```
+| Entidade | Principais dados |
+| --- | --- |
+| `Usuario` | Identificação, e-mail, hash da senha, perfil, matrícula, curso, período e informações de sessão |
+| `Disciplina` | Código, nome e indicação de disciplina ativa |
+| `Oportunidade` | Título, tipo, área, responsável, modalidade, vagas, prazo, situação e criador |
+| `Candidatura` | Usuário, oportunidade, carta, situação e data de envio |
+| `Oferta` | Disciplina, monitor, assunto, modalidade, horários, valor e vagas |
+| `Agendamento` | Usuário, oferta, data, hora, situação e chave de idempotência |
+| `Atendimento` | Agendamento, registro e avaliação |
+| `Atividade` | Usuário, categoria, título, data, horas, situação e metadados do comprovante |
 
 Perfis disponíveis:
 
@@ -553,152 +444,28 @@ monitor
 admin
 ```
 
-### Disciplina
+O banco possui restrições de unicidade, índices e relacionamentos definidos no schema.
 
-```js
-{
-  id,
-  codigo,
-  nome,
-  periodo
-}
-```
-
-### Oportunidade
-
-```js
-{
-  id,
-  titulo,
-  tipo,
-  area,
-  departamento,
-  responsavel,
-  descricao,
-  requisitos,
-  atividades,
-  bolsa,
-  cargaHoraria,
-  modalidade,
-  local,
-  vagas,
-  prazoInscricao,
-  situacao
-}
-```
-
-### Candidatura
-
-```js
-{
-  id,
-  usuarioId,
-  oportunidadeId,
-  oportunidadeTitulo,
-  tipo,
-  dataEnvio,
-  carta,
-  situacao
-}
-```
-
-### Oferta de apoio
-
-```js
-{
-  id,
-  disciplinaId,
-  disciplina,
-  titulo,
-  assunto,
-  monitorId,
-  monitor,
-  tipo,
-  modalidade,
-  local,
-  gratuita,
-  valor,
-  vagas,
-  vagasOcupadas,
-  descricao,
-  horarios
-}
-```
-
-### Agendamento
-
-```js
-{
-  id,
-  usuarioId,
-  ofertaId,
-  titulo,
-  disciplina,
-  monitor,
-  data,
-  hora,
-  modalidade,
-  local,
-  situacao,
-  avaliacao,
-  registro
-}
-```
-
-### Atividade complementar
-
-```js
-{
-  id,
-  usuarioId,
-  titulo,
-  categoria,
-  data,
-  horas,
-  descricao,
-  situacao,
-  comprovante,
-  comprovanteArquivo
-}
-```
-
-### Configuração
-
-```js
-{
-  metaHorasComplementares: 200
-}
-```
+A meta de horas complementares utilizada pela API é de 200 horas.
 
 ---
 
-## 11. Backend mockado com JSON Server
+## 11. Backend e API REST
 
-O projeto utiliza **JSON Server 0.17.4** como backend acadêmico.
+A API é inicializada em `backend/server.js`, com as rotas registradas em `backend/app.js`.
 
-O servidor é iniciado por:
+| Recurso | Rota base |
+| --- | --- |
+| Autenticação | `/auth` |
+| Oportunidades | `/oportunidades` |
+| Candidaturas | `/candidaturas` |
+| Ofertas | `/ofertas` |
+| Agendamentos | `/agendamentos` |
+| Atendimentos | `/atendimentos` |
+| Disciplinas | `/disciplinas` |
+| Atividades | `/atividades` |
 
-```text
-frontend/server/server.js
-```
-
-O banco utilizado durante a execução é:
-
-```text
-frontend/db.json
-```
-
-Os dados iniciais ficam em:
-
-```text
-frontend/server/db.seed.json
-```
-
-### CRUD
-
-O JSON Server fornece operações REST para as principais coleções.
-
-Exemplos:
+Exemplos de operações REST:
 
 ```text
 GET    /oportunidades
@@ -708,51 +475,54 @@ PUT    /oportunidades/:id
 DELETE /oportunidades/:id
 ```
 
-O mesmo modelo é utilizado para disciplinas, candidaturas, ofertas, agendamentos e atividades.
+### Autenticação
 
-### Rotas adicionais
+```text
+POST /auth/cadastro
+POST /auth/login
+POST /auth/refresh
+```
 
-O servidor também implementa operações específicas necessárias para o projeto, incluindo autenticação, recuperação de senha, resumo de atividades e restauração dos dados.
+As requisições protegidas utilizam o cabeçalho `Authorization: Bearer <token>`.
+
+### Atividades complementares
+
+```text
+GET    /atividades
+GET    /atividades/resumo
+GET    /atividades/:id
+POST   /atividades
+PUT    /atividades/:id
+DELETE /atividades/:id
+GET    /atividades/:id/comprovante
+PATCH  /atividades/:id/avaliar
+```
+
+O cadastro utiliza `multipart/form-data`, com o arquivo no campo `arquivo`.
+
+O limite é de 2 MB. A interface permite selecionar PDF, JPG e PNG.
+
+Os arquivos ficam em `backend/uploads/comprovantes/` e o acesso ao comprovante é protegido pela autenticação e pela autorização do usuário.
 
 ### Regras de negócio
 
-Entre as regras tratadas pela aplicação e pelo servidor estão:
+Entre as regras tratadas pelo sistema estão:
 
-- impedir candidatura duplicada;
-- impedir candidatura em oportunidade encerrada;
-- controlar vagas de ofertas;
-- impedir conflitos de agendamento;
-- devolver vaga ao cancelar agendamento;
-- calcular horas complementares;
-- impedir e-mails duplicados;
-- restaurar dados de teste;
-- remover candidaturas vinculadas ao excluir definitivamente uma oportunidade.
+- restrição de candidaturas duplicadas;
+- validação de oportunidades;
+- controle de vagas;
+- prevenção de conflitos de agendamento;
+- cálculo de horas aprovadas;
+- unicidade de e-mail e matrícula;
+- controle de acesso por perfil e propriedade dos registros.
 
 ---
 
 ## 12. TanStack Query
 
-O projeto utiliza TanStack Query para trabalhar com dados remotos.
+A configuração fica em `frontend/src/lib/queryClient.js`, com o provider carregado em `frontend/src/main.jsx`.
 
-A configuração principal fica em:
-
-```text
-src/lib/queryClient.js
-```
-
-e o provider é carregado em:
-
-```text
-src/main.jsx
-```
-
-Os hooks ficam em:
-
-```text
-src/queries/
-```
-
-Exemplos:
+Os hooks estão em `frontend/src/queries/`, incluindo:
 
 ```text
 useOportunidades.js
@@ -763,8 +533,6 @@ useAcesso.js
 ```
 
 ### Consultas
-
-Exemplo:
 
 ```jsx
 const {
@@ -778,19 +546,14 @@ const {
 
 ### Alterações
 
-Exemplo:
-
 ```jsx
 const excluir = useExcluirOportunidade();
-
 excluir.mutate(id);
 ```
 
 ### Cache
 
-Depois de cadastros, alterações e exclusões, as consultas relacionadas são invalidadas.
-
-Exemplo:
+Após alterações, as consultas relacionadas são invalidadas para atualizar a interface sem exigir recarregamento manual.
 
 ```js
 qc.invalidateQueries({
@@ -798,31 +561,25 @@ qc.invalidateQueries({
 });
 ```
 
-Isso permite atualizar a interface sem recarregar manualmente a página.
-
 ---
 
 ## 13. Formulários e validação
 
-Os principais formulários da aplicação utilizam:
+Os principais formulários utilizam:
 
 - React Hook Form;
 - Zod;
 - `zodResolver`.
 
-Os schemas ficam em:
+Os schemas ficam em `frontend/src/schemas/`.
 
-```text
-src/schemas/
-```
+O backend também utiliza Zod para validar os dados recebidos pela API.
 
 Exemplo:
 
 ```js
 const schema = z.object({
-  titulo: z
-    .string()
-    .min(5, "Informe um titulo valido."),
+  titulo: z.string().min(5, "Informe um titulo valido."),
 });
 ```
 
@@ -838,20 +595,9 @@ const {
 });
 ```
 
-Entre os fluxos que utilizam essa estrutura estão:
+Essa estrutura é utilizada nos formulários de autenticação, oportunidades, candidaturas, ofertas, agendamentos, avaliações e atividades complementares.
 
-- login;
-- cadastro;
-- recuperação de senha;
-- oportunidades;
-- candidaturas;
-- ofertas de apoio;
-- agendamentos;
-- avaliações;
-- atividades complementares;
-- dados de perfil.
-
-O gerenciamento de disciplinas utiliza um formulário administrativo simples com validação local dos campos.
+O gerenciamento de disciplinas utiliza um formulário administrativo com validação dos campos.
 
 ---
 
@@ -859,21 +605,19 @@ O gerenciamento de disciplinas utiliza um formulário administrativo simples com
 
 O projeto utiliza **Tailwind CSS v4**.
 
-Os tokens globais e estilos reutilizáveis ficam em:
+Os estilos globais estão em:
 
 ```text
-src/index.css
+frontend/src/index.css
 ```
 
-### Classes e componentes reutilizáveis
-
-A aplicação possui componentes compartilhados em:
+Os componentes compartilhados estão em:
 
 ```text
-src/components/ui/
+frontend/src/components/ui/
 ```
 
-Exemplos:
+### Componentes reutilizáveis
 
 - `Botao`;
 - `Campo`;
@@ -891,75 +635,39 @@ Exemplos:
 
 ### Responsividade
 
-A responsividade utiliza os breakpoints do Tailwind.
-
-Exemplo:
+A responsividade utiliza os breakpoints do Tailwind:
 
 ```jsx
 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 ```
 
-A navegação lateral também possui comportamento adaptado para dispositivos móveis.
-
-Em telas menores:
-
-- o menu fica recolhido;
-- um botão na barra superior abre a navegação;
-- há uma camada de fundo para fechamento;
-- o menu pode ser fechado ao selecionar uma opção.
+Em telas menores, a navegação lateral fica recolhida e pode ser aberta pelo botão na barra superior.
 
 ---
 
 ## 15. Controle de acesso
 
-O sistema possui autenticação e rotas privadas.
-
-O componente utilizado é:
+As rotas privadas do frontend utilizam:
 
 ```text
-src/components/rotas/RotaPrivada.jsx
+frontend/src/components/rotas/RotaPrivada.jsx
 ```
 
-Todas as rotas em:
+A área `/app` exige autenticação, e algumas rotas possuem restrições específicas de perfil.
 
-```text
-/app
-```
+| Perfil | Acesso previsto |
+| --- | --- |
+| Aluno | Consulta de oportunidades, candidaturas, apoio acadêmico, agendamentos e atividades próprias |
+| Monitor | Funcionalidades de apoio acadêmico, gerenciamento de ofertas próprias e registro de atendimentos |
+| Administrador | Operações administrativas, incluindo gerenciamento de disciplinas e avaliação de atividades na API |
 
-exigem autenticação.
+As rotas gerenciais de oportunidades no frontend são destinadas a monitores e administradores.
 
-Algumas áreas também possuem restrição específica de perfil.
+As rotas de criação e edição de ofertas são destinadas a monitores.
 
-### Oportunidades gerenciais
+A rota `/app/disciplinas` é restrita a administradores.
 
-As rotas de:
-
-- cadastrar oportunidade;
-- editar oportunidade;
-- avaliar candidaturas;
-
-são protegidas para:
-
-```text
-monitor
-admin
-```
-
-### Disciplinas
-
-A rota:
-
-```text
-/app/disciplinas
-```
-
-é restrita ao perfil:
-
-```text
-admin
-```
-
-O item correspondente no menu também é exibido apenas para administradores.
+O backend verifica a autenticação e as permissões independentemente da interface. As senhas são armazenadas com hash, e a sessão utiliza access token e refresh token.
 
 ---
 
@@ -979,7 +687,7 @@ Disciplinas.jsx
 
 Utilizar camelCase:
 
-```js
+```text
 buscarOportunidade
 aoSalvar
 usuarioLogado
@@ -987,9 +695,9 @@ usuarioLogado
 
 ### Hooks
 
-Hooks React devem começar com `use`:
+Utilizar o prefixo `use`:
 
-```js
+```text
 useOportunidades
 useDisciplinas
 usePermissao
@@ -1013,14 +721,7 @@ As páginas devem evitar realizar requisições diretamente com Axios.
 
 ### Dados remotos
 
-Utilizar TanStack Query para:
-
-- consultas;
-- mutations;
-- carregamento;
-- tratamento de erro;
-- cache;
-- invalidação.
+Utilizar TanStack Query para consultas, mutations, carregamento, tratamento de erros, cache e invalidação.
 
 ### Estilização
 
@@ -1028,52 +729,69 @@ Utilizar Tailwind CSS e os componentes reutilizáveis existentes.
 
 ### Commits
 
-Os commits devem possuir mensagens claras.
+Utilizar mensagens claras que descrevam a alteração.
 
 Exemplos:
 
 ```text
-feat: add discipline management page
-feat: add opportunity deletion action
-docs: update installation and user manual
-chore: remove obsolete mocks
+feat: adiciona gerenciamento de disciplinas
+fix: corrige upload de comprovantes
+docs: atualiza instruções de execução
 ```
 
 ---
 
-## 17. Situação atual do projeto
+## 17. Situação atual do projeto e testes
 
-A versão atual possui:
+A versão atual contém o frontend React integrado a uma API Express, com persistência em PostgreSQL por meio do Prisma.
 
-- frontend em React;
-- layout com Tailwind CSS;
-- navegação responsiva;
-- autenticação;
-- rotas privadas;
-- perfis de aluno, monitor e administrador;
-- backend mockado com JSON Server;
-- persistência em `db.json`;
-- dados iniciais para demonstração;
-- TanStack Query para dados remotos;
-- React Hook Form e Zod nos principais formulários;
-- oportunidades acadêmicas;
-- candidaturas;
-- avaliação de candidaturas;
-- apoio acadêmico;
-- agendamentos;
-- registro e avaliação de atendimentos;
-- atividades complementares;
-- acompanhamento de horas;
-- CRUD de disciplinas;
-- exclusão de oportunidades com remoção de candidaturas vinculadas;
-- componentes reutilizáveis;
-- navegação adaptada para dispositivos móveis;
-- manual de instalação e utilização atualizado;
-- documento de arquitetura e boas práticas atualizado.
+Os módulos de oportunidades, candidaturas, apoio acadêmico, agendamentos, atendimentos, atividades complementares e disciplinas possuem implementação no repositório.
 
-O escopo funcional registrado na **Matriz CRUD refinada** está representado na aplicação.
+### Validação da integração
 
-Antes de uma entrega ou demonstração, recomenda-se executar o sistema com os dados iniciais e percorrer os principais fluxos para validação final.
+| Verificação | Resultado da rodada de testes locais |
+| --- | --- |
+| Migrations e inicialização dos servidores | Concluídas |
+| Build do frontend | Concluído |
+| Cadastro e login de aluno | Validados |
+| Listagem de oportunidades e candidatura | Validadas no perfil de aluno |
+| Cadastro, listagem, edição e exclusão de atividades | Validados |
+| Upload e visualização de comprovante PDF | Validados após correção do envio multipart |
+| Proteção de rota de atividades sem autenticação | Validada no Chromium e Firefox |
+| Listagem de apoio acadêmico | Pendência de integração identificada |
+| Agendamentos, atendimentos e fluxos administrativos | Validação integrada ainda não concluída |
+| Testes E2E completos | Validação pendente |
+
+### Executar os testes automatizados
+
+Com o backend e o frontend já em execução nos endereços padrão, abra um terceiro terminal na pasta `frontend/`:
+
+```bash
+npx playwright install
+npm run test:e2e
+```
+
+Para executar somente no Chromium:
+
+```bash
+npm run test:e2e -- --project=chromium
+```
+
+A configuração prevê Chromium, Firefox e WebKit.
+
+Os testes não iniciam automaticamente os servidores. O fluxo automatizado de cadastro, login e registro de atividade ainda necessita de ajustes; a existência da suíte não significa que todos os testes estejam passando.
+
+### Build de produção
+
+Na pasta `frontend/`:
+
+```bash
+npm run build
+```
+
+O build gera os arquivos em `frontend/dist/`.
+
+O backend deve continuar acessível para o funcionamento dos recursos que dependem da API.
 
 ---
 
@@ -1085,65 +803,14 @@ A documentação principal está em:
 documents/
 ```
 
-### Prototipagem inicial
+| Documento | Conteúdo |
+| --- | --- |
+| [Prototipagem inicial](documents/doc/initial-prototyping/01-prototipagem.md) | Propósito, business case, processo de negócio, casos de uso e entidades de domínio |
+| [Refinamento da prototipagem](documents/doc/diagrams-and-matrices/02-refinamento-prototipagem.md) | Matriz CRUD, Matriz Perfil x Funcionalidade, priorização e divisão de responsabilidades |
+| [Manual](documents/doc/manual.md) | Instalação, perfis e instruções de utilização |
+| [Boas práticas](documents/doc/boasPraticas.md) | Arquitetura, organização, queries, services, formulários e convenções |
 
-```text
-documents/doc/initial-prototyping/01-prototipagem.md
-```
-
-Contém:
-
-- propósito do sistema;
-- business case;
-- processo de negócio;
-- casos de uso iniciais;
-- entidades de domínio.
-
-### Refinamento da prototipagem
-
-```text
-documents/doc/diagrams-and-matrices/02-refinamento-prototipagem.md
-```
-
-Contém:
-
-- Matriz CRUD;
-- Matriz Perfil x Funcionalidade;
-- funcionalidades adicionadas durante o refinamento;
-- priorização;
-- divisão de responsabilidades entre os integrantes.
-
-### Manual
-
-```text
-documents/doc/manual.md
-```
-
-Contém:
-
-- pré-requisitos;
-- instalação;
-- execução;
-- contas de teste;
-- perfis;
-- instruções de utilização;
-- problemas comuns.
-
-### Boas práticas
-
-```text
-documents/doc/boasPraticas.md
-```
-
-Contém:
-
-- arquitetura;
-- organização de pastas;
-- padrão das queries e services;
-- formulários;
-- responsividade;
-- nomenclatura;
-- padrões de desenvolvimento.
+Alguns documentos foram produzidos durante a etapa de prototipagem com backend mockado. Para executar a versão integrada, utilize as instruções da seção 4 deste README.
 
 ---
 
