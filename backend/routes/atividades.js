@@ -90,7 +90,7 @@ router.get("/", autenticar, async (req, res) => {
   if (!filtros) return;
 
   const where = {};
-  if (req.usuario.perfil === "aluno") {
+  if (!ehAdmin(req.usuario)) {
     where.usuarioId = req.usuario.id;
   } else if (filtros.usuarioId) {
     where.usuarioId = filtros.usuarioId;

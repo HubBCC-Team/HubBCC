@@ -60,7 +60,7 @@ router.get("/:id", autenticar, async (req, res) => {
 router.post(
   "/",
   autenticar,
-  autorizarPerfis("monitor", "admin"),
+  autorizarPerfis("admin"),
   async (req, res) => {
     const dados = validar(disciplinaCriacaoSchema, req.body, res);
     if (!dados) return;
@@ -91,7 +91,7 @@ router.post(
 router.put(
   "/:id",
   autenticar,
-  autorizarPerfis("monitor", "admin"),
+  autorizarPerfis("admin"),
   async (req, res) => {
     const id = idDaRota(req, res);
     if (!id) return;
@@ -136,7 +136,7 @@ router.put(
 router.delete(
   "/:id",
   autenticar,
-  autorizarPerfis("monitor", "admin"),
+  autorizarPerfis("admin"),
   async (req, res) => {
     const id = idDaRota(req, res);
     if (!id) return;

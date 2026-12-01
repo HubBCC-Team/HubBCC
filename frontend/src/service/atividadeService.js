@@ -3,8 +3,14 @@ import api from "../api/axios";
 function montarFormData(dados) {
   const formData = new FormData();
   Object.entries(dados).forEach(([chave, valor]) => {
-    if (valor === undefined || valor === null || chave === "comprovanteArquivo")
+    if (
+      valor === undefined ||
+      valor === null ||
+      chave === "comprovanteArquivo" ||
+      chave === "arquivo"
+    ) {
       return;
+    }
     formData.append(chave, valor);
   });
   if (dados.arquivo instanceof File) {
@@ -41,4 +47,16 @@ export async function alterarAtividade(id, dados) {
 
 export async function excluirAtividade(id) {
   await api.delete(`/atividades/${id}`);
+}
+
+export async function obterComprovanteBase64(id) {
+  const { data: blob } = await api.get(`/atividades/${id}/comprovante`, {
+    responseType: "blob",
+  });
+  return new Promise((resolve, reject) => {
+    const leitor = new FileReader();
+    leitor.onloadend = () => resolve(leitor.result);
+    leitor.onerror = reject;
+    leitor.readAsDataURL(blob);
+  });
 }

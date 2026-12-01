@@ -10,7 +10,8 @@
     "db:reset": "node -e \"require('fs').copyFileSync('server/db.seed.json','db.json')\"",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
