@@ -1,4 +1,4 @@
-# Status Report 4 — HubBCC
+# Status Report 4 (Final) — HubBCC
 
 **Versão:** 1.0  
 **Data de status:** 07/12/2026 (corte dos dados e auditoria do código na versão `2160327`)  
@@ -232,6 +232,70 @@ G13 não existe no cronograma: as horas deste SR4 foram apontadas em G12 (Plano:
 
 ---
 
+## 8. Recursos e capacidade
+
+**Data-base:** 07/12/2026. **Unidade:** horas-pessoa (h).  
+**Fontes:** horas planejadas do Plano; horas apontadas do acompanhamento semanal e da alocação individual; esforço restante da seção 4. **Base:** S8–S12 (início da medição). Os totais por pessoa acumulados do SR3 não foram refeitos, porque o planejado acumulado do SR3 (201,5 h de PSW) não fecha com o ONT de 188 h.
+
+### 8.1 Horas por pessoa
+
+| Pessoa | Grupo | Horas planejadas até 07/12 | Horas apontadas até 07/12 | Saldo | Capacidade restante (h) | Observação |
+|---|---|---:|---:|---:|---:|---|
+| Marina | PSW | 20 | 20 | 0 | 0 | D19.1 parcial: 2,75 h restantes |
+| Geovanne | PSW | 20 | 20 | 0 | 0 | D19.2 parcial: 1 h restante |
+| Mina | PSW | 20 | 20 | 0 | 0 | D19.3 parcial: 1,5 h restantes |
+| Samuel | PSW | 20 | 20 | 0 | 0 | D16.2 e D19.4 parciais: 2,5 h restantes |
+| Erick | GPTI | 36 | 36,5 | −0,5 | 0 | G09 4,5 h; G10, G11 e G12 4 h cada |
+| Gabriel | GPTI | 36 | 36,5 | −0,5 | 0 | G09 4,5 h; G10, G11 e G12 4 h cada |
+| Guilherme | GPTI | 36 | 36,5 | −0,5 | 0 | G09 4,5 h; G10, G11 e G12 4 h cada |
+| Rafael | GPTI | 36 | 36,5 | −0,5 | 0 | G09 4,5 h; G10, G11 e G12 4 h cada |
+
+### 8.2 Totais por grupo
+
+| Grupo | Horas planejadas (S8–S12) | Horas apontadas | Capacidade restante | Esforço restante | Saldo |
+|---|---:|---:|---:|---:|---:|
+| PSW | 80 | 80 | 0 | 7,75 | **−7,75** |
+| GPTI | 64 | 66 | 0 | 0 | −2 |
+| **Total** | **144** | **146** | **0** | **7,75** | **−9,75** |
+
+### 8.3 Premissas de capacidade
+
+- **PSW:** 4,5 h/semana por aluno. A S12 PSW terminou em 10/11. Houve **três semanas extras (17/11, 24/11 e 01/12), 54 h no total**, autorizadas pelo patrocinador (D-01; registro na MUD-07), estendendo o prazo da PSW de 10/11 para 01/12. Capacidade restante após 01/12: 0 h.
+- **GPTI:** 4 h/semana por aluno. S12 GPTI em 30/11, concluída.
+- **Saldo e leitura:** o planejado coube nas horas previstas, mas não coube no calendário original. O esforço restante de 7,75 h de PSW não tem capacidade (a GPTI não absorve trabalho de PSW).
+
+---
+
+## 9. Engajamento da equipe GPTI e apontamento de horas
+
+### 9.1 Engajamento da equipe GPTI
+
+- Até o Status Report 2, todos os quatro integrantes da GPTI participaram das atividades de gestão (G01 a G10), mas os commits no repositório ficaram concentrados em **Erick** como responsável por commitar.
+- A partir do Status Report 3, **todos os integrantes da GPTI passaram a commitar diretamente no repositório do projeto**, conforme a ação A-06. A ação foi cumprida; a evidência é o histórico de commits do repositório.
+
+### 9.2 Apontamento de horas da GPTI
+
+| Atividade | Esforço plan. (h) | Horas por pessoa | Total apontado (h) |
+|---|---:|---|---:|
+| G09 — Status 1 | 16 | 4,5 h por pessoa | 18 |
+| G10 — Status 2 | 16 | 4 h por pessoa | 16 |
+| G11 — Status 3 | 16 | 4 h por pessoa | 16 |
+| G12 — Encerramento e lições aprendidas | 16 | 4 h por pessoa | 16 |
+| **Total** | **64** | | **66** |
+
+O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa e G10 a G12 com 4 h por pessoa, num total de 36,5 h por pessoa contra 36 h planejadas. As horas de S1–S7 foram reconstituídas como planejadas.
+
+### 9.3 Stakeholders
+
+| Stakeholder | Papel | Ação de engajamento no período | Responsável |
+|---|---|---|---|
+| Patrocinador (Diogo) | Decide e aceita marcos | Autorizou a extensão da PSW de 10/11 para 01/12 (D-01) e decidiu D-02 e D-03. Aceites do M1 e do M2 pendentes (D-04 e D-05) | Erick |
+| Equipe PSW | Executa o produto | Alinhamento de escopo e capacidade; execução nas três semanas extras; apontamento de horas | Rafael |
+| Equipe GPTI | Gere o projeto | Status report e termo de encerramento; commits de todos os integrantes | Erick |
+| Áreas administrativas e TI | Fora do escopo desta etapa | Nenhum contato operacional; pendências institucionais a registrar no Termo de Encerramento (1.7.6) | Guilherme |
+
+**Ações de comunicação do período:** alinhamento com a PSW sobre escopo e capacidade e comunicação da decisão D-01; envio do SR4 ao patrocinador para as decisões D-04 a D-07.
+
 ## 10. Controle de qualidade e verificação
 
 **Data-base:** 07/12/2026. **Método:** verificação estática e dinâmica do repositório com o manual de instalação, em cópia isolada com PostgreSQL local, conferindo o critério do dicionário por pacote, como no SR3.
@@ -396,3 +460,19 @@ G13 não existe no cronograma: as horas deste SR4 foram apontadas em G12 (Plano:
 | A-12 | Entregar o Termo de Encerramento com campo de assinatura do patrocinador | Rafael | 07/12/2026 | Documento separado, linkando este SR4 e os documentos finais | Em andamento |
 | A-13 | Confirmar com a PSW o estado final do repositório (código, manual de execução) | Rafael | 07/12/2026 | PSW ciente do que entrou e do que ficou de fora | Em andamento |
 | A-14 | Regularizar MUD-03 com o patrocinador | Guilherme | 07/12/2026 | Recuperação de senha com decisão registrada | Em andamento |
+
+---
+
+## 17. Aprovações
+
+**Patrocinador:** Diogo Silveira Mendonça
+
+**Data:** __ / __ / ____
+
+**Gerentes do Projeto:**
+- Erick Martins Silva
+- Gabriel Centeio Freitas
+- Guilherme Andrade Taveira
+- Rafael Penela Grande Ferreira
+
+**Data:** 07 / 12 / 2026
