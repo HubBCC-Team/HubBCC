@@ -347,3 +347,50 @@ A próxima equipe deve achar tudo isto sem perguntar a ninguém. Os documentos d
 | Lições aprendidas | Seção 8 deste termo | Este documento |
 
 Os registros de riscos, questões e mudanças estão **dentro dos status reports**; os documentos consultados não mostram arquivos separados para eles.
+
+## 11. Decisões do patrocinador e assinaturas
+
+### 11.1 Decisões pedidas (SR4)
+
+Marque uma opção por decisão. A coluna "Efeito" vem do SR4.
+
+| ID | Decisão | Opções | Efeito | Recomendação da GPTI | Decisão do patrocinador |
+|---|---|---|---|---|---|
+| D-04 | Aceite do M1 (pendente desde o SR1) | A: aceitar com ressalvas (1.4.2, 1.4.3, 1.4.4); B: recusar; C: tratar com o M2 | 0 h, R$ 0 | **C** | [ ] A  [ ] B  [ ] C |
+| D-05 | Aceite do M2 | A: contra o dicionário original; B: parcial, com a lista da seção 5; C: não aceitar | A e B: 0 h. C: no mínimo +7,75 h (R$ 146,06), **sem capacidade** | **B** (A é inviável) | [ ] A  [ ] B  [ ] C |
+| D-06 | Destino das pendências (seção 5) | A: trabalho futuro, com dono e data; B: executar agora com horas extras | A: 0 h. B: no mínimo +7,75 h, sem estimativa para Q-01 a Q-04 | **A**, com as datas da seção 5 | [ ] A  [ ] B |
+| D-07 | Ciência do encerramento para liberar a equipe e arquivar | A: dar ciência e arquivar; B: manter aberto | 0 h, R$ 0 | **A**, depois de D-05 e D-06 | [ ] A  [ ] B |
+
+Decisão adicional necessária para fechar o registro: **MUD-03** (recuperação de senha).
+
+### 11.2 Assinaturas
+
+**Aceite parcial.** Este termo lista o que passou (seção 4) e o que ficou pendente (seções 4 e 5). Assinatura sem pendência listada não encerra o projeto; a lista está completa até onde os documentos permitem.
+
+**Gerentes do projeto (autoria deste termo):**
+
+| Nome | Assinatura | Data |
+|---|---|---|
+| Erick Martins Silva | Erick Martins Silva | 07 / 12 / 2026 |
+| Gabriel Centeio Freitas | Gabriel Centeio Freitas | 07 / 12 / 2026 |
+| Guilherme Andrade Taveira | Guilherme Andrade Taveira | 07 / 12 / 2026 |
+| Rafael Penela Grande Ferreira | Rafael Penela Grande Ferreira | 07 / 12 / 2026 |
+
+**Equipe PSW (confirma o estado final do código e a lista de pendências técnicas):**
+
+| Nome | Assinatura | Data |
+|---|---|---|
+| Geovanne Gomes de Souza | ______________________ | __ / __ / ____ |
+| Marina Motta Sampaio | ______________________ | __ / __ / ____ |
+| Mina Iura Mathias Monteiro | ______________________ | __ / __ / ____ |
+| Samuel Trindade Sabino da Silva | ______________________ | __ / __ / ____ |
+
+**Patrocinador — ciência do encerramento.** Com a assinatura abaixo, o projeto é considerado **encerrado**, a equipe é liberada e a documentação, arquivada, conforme as decisões D-04 a D-07 marcadas na seção 11.1.
+
+**Assinar aqui para encerrar o projeto:**
+
+Diogo Silveira Mendonça (patrocinador)
+
+Assinatura: ______________________________________
+
+Data: __ / __ / ____
