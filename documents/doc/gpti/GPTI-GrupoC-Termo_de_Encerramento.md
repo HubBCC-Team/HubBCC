@@ -9,6 +9,20 @@
 
 > **Como ler este termo.** É um documento resumido para o patrocinador, em quatro partes: **Aceite** (seção 4), **Desempenho** (seção 6), **Lições** (seção 8) e **Arquivo** (seção 10). Os detalhes e as contas estão nos documentos linkados, em especial o [Status Report 4](GPTI-GrupoC-Status_Report_4.md), que é o status final e a fonte dos números. Todo dado aqui vem dos documentos do projeto; onde falta evidência, o texto diz que falta. Nenhum item está marcado como aceito: **o aceite é decisão do patrocinador** (seção 11).
 
+## Sumário
+
+1. Identificação e síntese
+2. Base do encerramento e critério aplicado
+3. Conferência do Termo de Abertura (objetivos e critérios de sucesso)
+4. Aceite: o que passou e o que ficou pendente
+5. Pendências com dono e data
+6. Desempenho final por área
+7. Mudanças, questões e riscos no fechamento
+8. Lições aprendidas
+9. Transição, recursos, fornecedores e fechamento administrativo
+10. Arquivo: onde estão os documentos
+11. Decisões do patrocinador e assinaturas
+
 ---
 
 ## 1. Identificação e síntese
@@ -274,3 +288,62 @@ Questão aberta não se arquiva como feita. Cada item abaixo é **trabalho futur
 
 As lições ficam neste próprio documento, que é arquivado conforme a seção 10.
 
+## 9. Transição, recursos, fornecedores e fechamento administrativo
+
+### 9.1 Transição para a operação
+
+O HubBCC **não vai para produção**. O Termo de Abertura exclui implantação real, dados reais, integração com autenticação institucional e operação. A transição é a **passagem do protótipo acadêmico e da documentação** a quem vier a evoluí-lo:
+
+| Item | Situação |
+|---|---|
+| Quem opera o sistema | **Não designado.** Operação está fora do escopo do projeto |
+| Quem atende chamados | **Não designado.** Mesma razão |
+| O que passa | Repositório com código, README com as instruções de execução (1.7.4) e documentação de gestão (seção 10) |
+| Trabalho futuro de responsabilidade institucional (1.7.6) | Integração com autenticação institucional e sistema acadêmico real; validação das regras com as áreas administrativas (hoje são hipóteses); revisão de segurança, privacidade, acessibilidade, infraestrutura e operação; aprovação institucional; uso de dados reais |
+
+Fontes: Termo de Abertura; Business Case; Plano.
+
+### 9.2 Recursos, fornecedores e acordos
+
+- **Equipe.** Os 8 alunos têm 0 h restantes de capacidade e são liberados com a **ciência do patrocinador** (D-07). Horas após o aceite saem do projeto. Quem tem pendência nomeada na seção 5 a trata como trabalho futuro, não como hora deste projeto.
+- **Material, sala e equipamento.** Nenhum recurso físico consta nos documentos do projeto.
+- **Fornecedores e acordos.** Nenhum. O projeto não teve contratação de terceiros, e o Termo exclui infraestrutura, licenças e terceiros. **Não há contrato a encerrar.**
+- **Pagamentos.** Nenhum desembolso. Os alunos não foram remunerados; R$ 6.294,62 é custo simulado (taxa-sombra), com desembolso efetivo de R$ 0,00.
+
+### 9.3 Fechamento administrativo (documentos vivos)
+
+| Item | Situação em 07/12 (SR4) |
+|---|---|
+| Plano, cronograma e planilha de valor agregado na situação final | **Atualizado** (A-10; Gabriel e Guilherme) |
+| Registros de riscos, questões e mudanças na situação final | **Atualizado** (A-10); riscos classificados em 7.2 |
+| Cada pendência com dono e destino | **Atualizado** (A-11; Guilherme); datas em branco, a pactuar com o patrocinador (D-06) |
+| Estado final do repositório confirmado com a PSW | **Confirmado** (A-13; Rafael) |
+| MUD-03 com decisão registrada | **Em andamento** (A-14; Guilherme) |
+| Este termo, com campo de assinatura | Entregue (A-12; Rafael) |
+
+**Valores de referência usados neste termo (Plano v1.1, 21/09/2026):** ONT de 332 h (188 h PSW + 144 h GPTI) = R$ 6.256,92; contingência de 56 h; linha de base de custos de 388 h = R$ 7.312,31; reserva gerencial de 7% = R$ 511,86; orçamento total simulado de R$ 7.824,17; taxa-sombra de R$ 18,8461538/h.
+
+## 10. Arquivo: onde estão os documentos
+
+A próxima equipe deve achar tudo isto sem perguntar a ninguém. Os documentos de gestão estão no repositório do projeto.
+
+| Documento | Versão e data | Link |
+|---|---|---|
+| Termo de Abertura | v1.0, 07/09/2026 | [GPTI-GrupoC-Termo_de_Abertura.md](documents/doc/gpti/GPTI-GrupoC-Termo_de_Abertura.md) |
+| Business Case | v1.0, 07/09/2026 | [GPTI-GrupoC-Business_Case.md](documents/doc/gpti/GPTI-GrupoC-Business_Case.md) |
+| Plano de Projeto (linha de base de escopo, prazo e custo) | v1.1, 21/09/2026 | [GPTI-GrupoC-Plano_de_Projeto.md](documents/doc/gpti/GPTI-GrupoC-Plano_de_Projeto.md) |
+| Dicionário da EAP | v1.0, 14/09/2026 | [GPTI-GrupoC-Dicionario_EAP.md](documents/doc/gpti/GPTI-GrupoC-Dicionario_EAP.md) |
+| Status Report 1 (escopo do M1) | status de 06/10/2026 | [GPTI-GrupoC-Status_Report_1.md](documents/doc/gpti/GPTI-GrupoC-Status_Report_1.md) |
+| Status Report 2 (prazo, custo, recursos) | status de 02/11/2026 | [GPTI-GrupoC-Status_Report_2.md](documents/doc/gpti/GPTI-GrupoC-Status_Report_2.md) |
+| Status Report 3 (partes interessadas, comunicação, riscos) | status de 16/11/2026 | [GPTI-GrupoC-Status_Report_3.md](documents/doc/gpti/GPTI-GrupoC-Status_Report_3.md) |
+| Status Report 4 | status de 07/12/2026 | [GPTI-GrupoC-Status_Report_4.md](documents/doc/gpti/GPTI-GrupoC-Status_Report_4.md) |
+| Prototipagem — Semana 04 (PSW) | entrega 29/09/2026 | [01-prototipagem.md](documents/doc/initial-prototyping/01-prototipagem.md) |
+| Refinamento da prototipagem — Semana 5 (PSW) | entrega 29/09/2026 | [02-refinamento-prototipagem.md](documents/doc/diagrams-and-matrices/02-refinamento-prototipagem.md) |
+| Código-fonte (PSW), versão auditada | commit `2160327`, 07/12/2026 | [Repositório HubBCC](https://github.com/HubBCC-Team/HubBCC) |
+| README do repositório (instruções de execução, arquitetura, situação dos testes) | Versão da raiz do repositório | [README.md](README.md) |
+| Manual (instalação, perfis e utilização) | Documentação da PSW | [manual.md](documents/doc/manual.md) |
+| Boas práticas (arquitetura e convenções) | Documentação da PSW | [boasPraticas.md](documents/doc/boasPraticas.md) |
+| Registros de riscos, questões e mudanças | Em cada status report | [SR4](documents/doc/gpti/GPTI-GrupoC-Status_Report_4.md) |
+| Lições aprendidas | Seção 8 deste termo | Este documento |
+
+Os registros de riscos, questões e mudanças estão **dentro dos status reports**; os documentos consultados não mostram arquivos separados para eles.
