@@ -19,7 +19,7 @@
 **Respostas às três perguntas do relatório:**
 
 1. **O caminho crítico ainda entrega o M2 na data planejada?**
-   **Não.** D13.5 (migração MongoDB) deveria ter terminado em 13/10 e não começou. D14, D15, D16, D17 e D18 estão paradas. O caminho crítico real está travado em D13, e o M2 de 10/11 não é alcançável sem recuperação.
+   **Não.** D13.5 (migração PostgreSQL) deveria ter terminado em 13/10 e não começou. D14, D15, D16, D17 e D18 estão paradas. O caminho crítico real está travado em D13, e o M2 de 10/11 não é alcançável sem recuperação.
 
 2. **O valor agregado mostra trabalho feito no ritmo e no custo planejados?**
    **No custo, não** (IDC = 0,92, amarelo). **No ritmo, não** (IDP = 0,36). A equipe gasta mais do que entrega e entrega muito menos do que deveria.
@@ -38,8 +38,8 @@
 | 1.4.5 | Interface de disciplinas (administrador) | Administrador cadastra, consulta, altera e exclui disciplina. | Pendente | Nada feito desde o SR1 | Samuel |
 | 1.4.6 | Fluxo integrado do M1 | Os fluxos de 1.4.1 a 1.4.5 funcionam em conjunto. | Pendente | Depende de 1.4.3 e 1.4.4 | Geovanne |
 | 1.4.7 | Demonstração do M1 | A demonstração da semana 8 executa o roteiro. | Não demonstrado | Nada feito desde o SR1 | Gabriel |
-| 1.5.1 | API de oportunidades | CRUD persiste no MongoDB e rejeita oportunidade sem data de encerramento. | Pendente | Rota em memória criada; MongoDB não | Marina |
-| 1.5.2 | API de candidaturas | Candidatura registrada e visível para o aluno. | Pendente | Rota em memória criada; MongoDB não | Marina |
+| 1.5.1 | API de oportunidades | CRUD persiste no PostgreSQL e rejeita oportunidade sem data de encerramento. | Pendente | Rota em memória criada; PostgreSQL não | Marina |
+| 1.5.2 | API de candidaturas | Candidatura registrada e visível para o aluno. | Pendente | Rota em memória criada; PostgreSQL não | Marina |
 | 1.5.3 | API de apoio acadêmico | Oferta sem disciplina ou horário não é gravada. | Não demonstrado | Entidade Ofertas de Apoio não iniciada | Mina |
 | 1.5.4 | API de agendamento | Agendamento confirmado para aluno e monitor. | Não demonstrado | Create não funciona: depende de Ofertas (não implementada em memória). Atendimento depende de Agendamento. | Geovanne |
 | 1.5.5 | API de atividades complementares | Atividade salva com comprovante e horas. | Não demonstrado | Entidade Atividades não iniciada | Samuel |
@@ -61,19 +61,19 @@
    **Sim**, dentro de D12 e D13. Nada fora da EAP foi entregue.
 
 3. **O que foi entregue atende ao aceite do dicionário?**
-   **Não em 1.5.1, 1.5.2, 1.5.4 e 1.5.9.** As rotas em memória não persistem no MongoDB. Agendamento e Atendimento têm create não funcional por dependência.
+   **Não em 1.5.1, 1.5.2, 1.5.4 e 1.5.9.** As rotas em memória não persistem no PostgreSQL. Agendamento e Atendimento têm create não funcional por dependência.
 
 ## 4. Cronograma
 
 ### 4.1 Atividades do período
 
-> **Nota:** o G10 (Status 2) foi adiantado em uma semana pelo patrocinador. O Plano v1.2 o previa para 09/11 (S10 GPTI); na prática, começou em 02/11. O VP, VA e CR deste relatório continuam medindo contra a linha de base original; o G10 será incluído no próximo corte (MUD-05).
+> **Nota:** o G10 (Status 2) foi adiantado em uma semana pelo patrocinador. O Plano v1.1 o previa para 09/11 (S10 GPTI); na prática, começou em 02/11. O VP, VA e CR deste relatório continuam medindo contra a linha de base original; o G10 será incluído no próximo corte (MUD-05).
 
 | ID | Atividade | Responsável | Início plan. | Fim plan. | Início real | Fim real | Dur. rest. (h) | Situação |
 |---|---|---|---|---|---|---|---|---|
 | D12.1–D12.4 | Base backend (Express) | Marina, Geovanne, Mina e Samuel | 06/10 (S8) | 06/10 (S8) | 06/10 | 06/10 | 4 | Em andamento |
 | D13.1–D13.4 | API CRUD por entidade (memória) | Marina, Geovanne, Mina e Samuel | 06/10 (S8) | 06/10 (S8) | 06/10 | 02/11 | 6 | Em andamento (2 completos, 2 com create não funcional) |
-| D13.5.1–D13.5.4 | Migração para MongoDB | Marina, Geovanne, Mina e Samuel | 13/10 (S9) | 13/10 (S9) | — | — | 8 | Não iniciada |
+| D13.5.1–D13.5.4 | Migração para PostgreSQL | Marina, Geovanne, Mina e Samuel | 13/10 (S9) | 13/10 (S9) | — | — | 8 | Não iniciada |
 | D14.1 | API fluxo — Candidatura | Marina | 13/10 (S9) | 27/10 (S10) | — | — | 3,5 | Não iniciada |
 | D14.2 | API fluxo — Agendamento e Atendimento | Geovanne | 13/10 (S9) | 13/10 (S9) | — | — | 2,5 | Não iniciada |
 | D14.3 | API fluxo — Oferta de Apoio | Mina | 13/10 (S9) | 13/10 (S9) | — | — | 2 | Não iniciada |
@@ -118,7 +118,7 @@
 |---|---|---|---|---:|---:|---:|---|---:|---:|
 | D12 | Base backend (Express) | Marina, Geovanne, Mina e Samuel | 8 | 4 | 4 | 50/50 | 4 | 4 | Backend startado; Marina 2h + Geovanne 2h |
 | D13 | API CRUD por entidade (memória) | Marina, Geovanne, Mina e Samuel | 10 | 4 | 6 | 2 completos + 2 com create não funcional | 3,93 | 4 | Oportunidades (1,43) + Candidaturas (1,43) + Agendamento 50% (0,71) + Atendimento 25% (0,36) |
-| D13.5 | Migração para MongoDB | Marina, Geovanne, Mina e Samuel | 8 | 0 | 8 | 0/100 | 0 | 0 | Não iniciada |
+| D13.5 | Migração para PostgreSQL | Marina, Geovanne, Mina e Samuel | 8 | 0 | 8 | 0/100 | 0 | 0 | Não iniciada |
 | D14.1 | API fluxo — Candidatura | Marina | 3,5 | 0 | 3,5 | 0/100 | 0 | 0 | Não iniciada |
 | D14.2 | API fluxo — Agendamento e Atendimento | Geovanne | 2,5 | 0 | 2,5 | 0/100 | 0 | 0 | Não iniciada |
 | D14.3 | API fluxo — Oferta de Apoio | Mina | 2 | 0 | 2 | 0/100 | 0 | 0 | Não iniciada |
@@ -153,7 +153,7 @@
 | **VP** — Valor Planejado | 67 | D12 (8) + D13 (10) + D13.5 (8) + D14.1 (3,5) + D14.2 (2,5) + D14.3 (2) + D15.2 (5,5) + 50% de D15.1 (1,75) + 50% de D16.1 (1,25) + 50% de D16.2 (1,75) + 50% de D17.1 (2,25) + 50% de D17.2 (1,75) + 50% de D18.1 (2,75) + G09 (16) | Soma do esforço planejado das atividades que deveriam estar concluídas (100%) ou em andamento (50/50) até 02/11 |
 | **VA** — Valor Agregado | 23,93 | D12 (4) + D13 (3,93) + G09 (16) | Soma do VA por atividade, com regra 50/50 para D12 e 2 completos + 2 com create não funcional para D13 |
 | **CR** — Custo Real | 26 | D12 (4) + D13 (4) + G09 (18) | Soma das horas apontadas no período (S8 a S11) |
-| **ONT** — Orçamento no término | 332 | Soma do esforço planejado de todas as atividades | Plano v1.2: 188 h PSW + 144 h GPTI |
+| **ONT** — Orçamento no término | 332 | Soma do esforço planejado de todas as atividades | Plano v1.1: 188 h PSW + 144 h GPTI |
 
 ### 6.2 Em reais (taxa-sombra R$ 18,8461538/h)
 
@@ -173,7 +173,7 @@
 | **IDP** — Índice de desempenho de prazo | VA ÷ VP | 23,93 ÷ 67 | **0,36** | Muito abaixo de 1. Ritmo de 36% do planejado. |
 | **IDC** — Índice de desempenho de custo | VA ÷ CR | 23,93 ÷ 26 | **0,92** | Abaixo de 1. O custo está acima do valor entregue. |
 
-**Leitura geral:** o projeto está travado em D13. D13.5 (migração MongoDB) deveria ter terminado em 13/10 e não começou. D14 a D18 estão paradas. O IDC de 0,92 mostra que o gasto está acima do valor entregue — o valor agregado é 23,93 h porque Ofertas, Atividades e Disciplinas não existem em memória e Agendamento e Atendimento têm create não funcional. O IDP de 0,36 mostra que a equipe fez 36% do que deveria ter feito até a data.
+**Leitura geral:** o projeto está travado em D13. D13.5 (migração PostgreSQL) deveria ter terminado em 13/10 e não começou. D14 a D18 estão paradas. O IDC de 0,92 mostra que o gasto está acima do valor entregue — o valor agregado é 23,93 h porque Ofertas, Atividades e Disciplinas não existem em memória e Agendamento e Atendimento têm create não funcional. O IDP de 0,36 mostra que a equipe fez 36% do que deveria ter feito até a data.
 
 ## 8. Previsão
 
@@ -225,7 +225,7 @@
 | Q-02 | Botão "Candidatar-se" em oportunidade já candidatada | 1.4.2 / REQ-02 | Marina | 02/11 | Baixo impacto em escopo | Aberta |
 | Q-03 | Botão "Criar oferta" visível para aluno | 1.4.3 / REQ-07 | Mina | 02/11 | Baixo impacto em escopo | Aberta |
 | Q-04 | Perfis de acesso em Apoio Acadêmico (monitor agenda) | 1.4.3 / REQ-04 e REQ-07 | Mina | 02/11 | Bloqueia 1.5.8 | Aberta |
-| Q-05 | **D13.5 (migração MongoDB) não iniciada** | 1.5.9 / REQ-01 a REQ-09 | Marina | 02/11 | **Bloqueia todo o M2** | Aberta |
+| Q-05 | **D13.5 (migração PostgreSQL) não iniciada** | 1.5.9 / REQ-01 a REQ-09 | Marina | 02/11 | **Bloqueia todo o M2** | Aberta |
 | Q-06 | **D13 incompleto: Ofertas, Atividades e Disciplinas não iniciadas** | 1.5.3, 1.5.5, 1.5.6 | Mina, Samuel | 02/11 | Bloqueia D13.5, D14, D16; Agendamento e Atendimento dependem de Ofertas | Aberta |
 | Q-07 | **D14 a D18 não iniciadas** | 1.5.4, 1.5.7, 1.5.8 | Marina, Geovanne, Mina, Samuel | 02/11 | Bloqueia o M2 | Aberta |
 | Q-08 | **Nada do SR1 foi resolvido** | 1.4.1 a 1.4.7 | Todos | 02/11 | Escopo do M1 continua pendente | Aberta |
@@ -267,7 +267,7 @@
 |---|---|---|---|---|---|
 | A-01 | Decidir D-01 (corte de escopo) | Diogo | 05/11 | Escopo do M2 fechado | Bloqueada |
 | A-02 | Completar D13 (Ofertas, Atividades e Disciplinas em memória) | Mina, Samuel | 06/11 | 7 de 7 entidades em memória; Agendamento e Atendimento terão create funcional sem alteração de código | Não iniciada |
-| A-03 | Iniciar D13.5 (migração MongoDB) | Marina, Geovanne, Mina, Samuel | 07/11 | Persistência validada por entidade | Não iniciada |
+| A-03 | Iniciar D13.5 (migração PostgreSQL) | Marina, Geovanne, Mina, Samuel | 07/11 | Persistência validada por entidade | Não iniciada |
 | A-04 | Resolver Q-01 a Q-04 e Q-09 | Samuel, Marina, Mina, Geovanne | 05/11 | Questões fechadas ou convertidas em mudança | Não iniciada |
 | A-05 | Revisar cronograma com a PSW após decisão D-01 | Gabriel | 06/11 | Novo caminho crítico e data do M2 | Não iniciada |
 | A-06 | Atualizar apontamento de horas | PSW + GPTI | Semanal | CR atualizado por aluno e atividade | Não iniciada |

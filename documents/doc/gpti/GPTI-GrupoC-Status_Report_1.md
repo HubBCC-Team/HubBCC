@@ -41,7 +41,7 @@ Pacotes diretamente no escopo do M1: **1.4.1 a 1.4.7**.
 
 ## 3. Requisitos do Marco 1 e rastreabilidade
 
-O M1 entrega frontend com backend simulado. A presença de regras no simulador não comprova a entrega do backend definitivo, da persistência MongoDB ou dos controles de acesso da API previstos no M2.
+O M1 entrega frontend com backend simulado. A presença de regras no simulador não comprova a entrega do backend definitivo, da persistência PostgreSQL ou dos controles de acesso da API previstos no M2.
 
 A tabela abaixo corrige o alinhamento das colunas do rascunho: REQ-07 está associado a 1.3.5 e 1.5.8; REQ-08, a 1.3.4. Esses pacotes da base técnica apoiam o M1, mas não pertencem ao grupo 1.4.
 

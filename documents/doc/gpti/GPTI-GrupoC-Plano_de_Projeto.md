@@ -45,7 +45,7 @@ Os requisitos e regras são hipóteses definidas pelos alunos e validadas intern
 - **1.3 Base técnica e ambientes**
   - 1.3.1 Aplicação React inicial
   - 1.3.2 API Express inicial
-  - 1.3.3 MongoDB de desenvolvimento
+  - 1.3.3 PostgreSQL de desenvolvimento
   - 1.3.4 Dados fictícios de disciplinas e alunos
   - 1.3.5 Autenticação
   - 1.3.6 Perfil de administrador
@@ -177,10 +177,10 @@ Entregar, em 12 semanas, uma plataforma em que um aluno fictício consulta oport
 | D13.2 | API CRUD — Agendamento e Atendimento (memória) | D12 | S8 | 2,5 h | Geovanne |
 | D13.3 | API CRUD — Oferta de Apoio (memória) | D12 | S8 | 2,5 h | Mina |
 | D13.4 | API CRUD — Atividade e Disciplina (memória) | D12 | S8 | 2,5 h | Samuel |
-| D13.5.1 | Migração para MongoDB — Oportunidade e Candidatura | D13 | S9 | 2 h | Marina |
-| D13.5.2 | Migração para MongoDB — Agendamento e Atendimento | D13 | S9 | 2 h | Geovanne |
-| D13.5.3 | Migração para MongoDB — Oferta de Apoio | D13 | S9 | 2 h | Mina |
-| D13.5.4 | Migração para MongoDB — Atividade e Disciplina | D13 | S9 | 2 h | Samuel |
+| D13.5.1 | Migração para PostgreSQL — Oportunidade e Candidatura | D13 | S9 | 2 h | Marina |
+| D13.5.2 | Migração para PostgreSQL — Agendamento e Atendimento | D13 | S9 | 2 h | Geovanne |
+| D13.5.3 | Migração para PostgreSQL — Oferta de Apoio | D13 | S9 | 2 h | Mina |
+| D13.5.4 | Migração para PostgreSQL — Atividade e Disciplina | D13 | S9 | 2 h | Samuel |
 | D14.1 | API fluxo — Candidatura | D10, D13.5 | S9–S10 | 3,5 h | Marina |
 | D14.2 | API fluxo — Agendamento e Atendimento | D10, D13.5 | S9 | 2,5 h | Geovanne |
 | D14.3 | API fluxo — Oferta de Apoio | D10, D13.5 | S9 | 2 h | Mina |
@@ -258,7 +258,7 @@ Uma linha por atribuição. A semana ou intervalo de semanas indica a janela daq
 | Marina | D11 | Testes e demonstração M1 | S8 | 2,5 |
 | Marina | D12.1 | Base back-end (Express) | S8 | 2 |
 | Marina | D13.1 | API CRUD — Oportunidade e Candidatura (memória) | S8 | 2,5 |
-| Marina | D13.5.1 | Migração para MongoDB — Oportunidade e Candidatura | S9 | 2 |
+| Marina | D13.5.1 | Migração para PostgreSQL — Oportunidade e Candidatura | S9 | 2 |
 | Marina | D14.1 | API fluxo — Candidatura | S9–S10 | 3,5 |
 | Marina | D17.1 | Validações — Oportunidade e Candidatura | S10–S11 | 4,5 |
 | Marina | D19.1 | Integração e testes M2 — Oportunidade/Candidatura | S11–S12 | 5,5 |
@@ -266,7 +266,7 @@ Uma linha por atribuição. A semana ou intervalo de semanas indica a janela daq
 | Geovanne | D11 | Testes e demonstração M1 | S8 | 2,5 |
 | Geovanne | D12.2 | Base back-end (Express) | S8 | 2 |
 | Geovanne | D13.2 | API CRUD — Agendamento e Atendimento (memória) | S8 | 2,5 |
-| Geovanne | D13.5.2 | Migração para MongoDB — Agendamento e Atendimento | S9 | 2 |
+| Geovanne | D13.5.2 | Migração para PostgreSQL — Agendamento e Atendimento | S9 | 2 |
 | Geovanne | D14.2 | API fluxo — Agendamento e Atendimento | S9 | 2,5 |
 | Geovanne | D17.2 | Validações — Agendamento e Atendimento | S10–S11 | 3,5 |
 | Geovanne | D18.1 | Integrações e regras de Atendimento | S10–S11 | 5,5 |
@@ -275,7 +275,7 @@ Uma linha por atribuição. A semana ou intervalo de semanas indica a janela daq
 | Mina | D11 | Testes e demonstração M1 | S8 | 2,5 |
 | Mina | D12.3 | Base back-end (Express) | S8 | 2 |
 | Mina | D13.3 | API CRUD — Oferta de Apoio (memória) | S8 | 2,5 |
-| Mina | D13.5.3 | Migração para MongoDB — Oferta de Apoio | S9 | 2 |
+| Mina | D13.5.3 | Migração para PostgreSQL — Oferta de Apoio | S9 | 2 |
 | Mina | D14.3 | API fluxo — Oferta de Apoio | S9 | 2 |
 | Mina | D15.1 | Autenticação — perfis aluno e monitor | S10–S11 | 3,5 |
 | Mina | D16.1 | Lógica de Oferta de Apoio | S10–S11 | 2,5 |
@@ -285,7 +285,7 @@ Uma linha por atribuição. A semana ou intervalo de semanas indica a janela daq
 | Samuel | D11 | Testes e demonstração M1 | S8 | 2,5 |
 | Samuel | D12.4 | Base back-end (Express) | S8 | 2 |
 | Samuel | D13.4 | API CRUD — Atividade e Disciplina (memória) | S8 | 2,5 |
-| Samuel | D13.5.4 | Migração para MongoDB — Atividade e Disciplina | S9 | 2 |
+| Samuel | D13.5.4 | Migração para PostgreSQL — Atividade e Disciplina | S9 | 2 |
 | Samuel | D15.2 | Autenticação — perfil administrador | S9–S10 | 5,5 |
 | Samuel | D16.2 | Lógica de Atividade Complementar | S10–S11 | 3,5 |
 | Samuel | D17.4 | Validações — Atividade e Disciplina | S11 | 1,5 |
@@ -371,7 +371,7 @@ Uma linha por atribuição. A cadência é semanal, com 4 h por aluno a partir d
 
 | ID | Risco | Prob. | Impacto | Resposta |
 |---|---|---:|---:|---|
-| RT01 | Aprendizagem em React/Express/MongoDB | Média | Alto | Spikes, pareamento, revisão |
+| RT01 | Aprendizagem em React/Express/PostgreSQL | Média | Alto | Spikes, pareamento, revisão |
 | RT02 | Defeitos em regras de negócio | Média | Alto | Casos determinísticos e testes |
 | RT03 | Contratos divergentes | Média | Médio | Esquema único e testes de contrato |
 | RT04 | Falha de persistência | Média | Médio | Versões fixas e seed |

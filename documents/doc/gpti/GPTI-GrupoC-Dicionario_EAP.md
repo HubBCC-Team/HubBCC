@@ -31,8 +31,8 @@ Cada linha é um pacote de trabalho. **A** é quem presta contas do aceite. **R*
 | Pacote | Entrega | A | R | Aceite observável |
 |---|---|---|---|---|
 | 1.3.1 | Aplicação React inicial | Geovanne | Geovanne, Marina, Mina e Samuel | Outro aluno executa a aplicação seguindo a instrução do repositório. |
-| 1.3.2 | API Express inicial | Mina | Mina | A API responde uma rota de verificação sem o frontend acessar o MongoDB. |
-| 1.3.3 | MongoDB de desenvolvimento | Samuel | Samuel | Um registro gravado é lido depois de reiniciar a API. |
+| 1.3.2 | API Express inicial | Mina | Mina | A API responde uma rota de verificação sem o frontend acessar o PostgreSQL. |
+| 1.3.3 | PostgreSQL de desenvolvimento | Samuel | Samuel | Um registro gravado é lido depois de reiniciar a API. |
 | 1.3.4 | Dados fictícios de disciplinas e alunos | Marina | Marina | Disciplinas, alunos e ofertas fictícias são lidos nos campos combinados. |
 | 1.3.5 | Autenticação | Mina | Mina | O fluxo de login termina sem chamada externa. |
 | 1.3.6 | Perfil de administrador | Samuel | Samuel | O perfil de aluno não abre a tela de configuração de disciplinas. |
@@ -53,7 +53,7 @@ Cada linha é um pacote de trabalho. **A** é quem presta contas do aceite. **R*
 
 | Pacote | Entrega | A | R | Aceite observável |
 |---|---|---|---|---|
-| 1.5.1 | API de oportunidades | Geovanne | Geovanne | CRUD persiste no MongoDB e rejeita oportunidade sem data de encerramento. |
+| 1.5.1 | API de oportunidades | Geovanne | Geovanne | CRUD persiste no PostgreSQL e rejeita oportunidade sem data de encerramento. |
 | 1.5.2 | API de candidaturas | Marina | Marina | Candidatura registrada e visível para o aluno. |
 | 1.5.3 | API de apoio acadêmico | Mina | Mina | Oferta sem disciplina ou horário não é gravada. |
 | 1.5.4 | API de agendamento | Mina | Mina | Agendamento confirmado para aluno e monitor. |

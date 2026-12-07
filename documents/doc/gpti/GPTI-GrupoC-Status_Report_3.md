@@ -8,23 +8,23 @@
 **Início da medição de horas:** S8 (06/10/2026)  
 **Semanas reconstituídas:** S1 a S7. O desempenho anterior à S8 foi reconstituído como exatamente o planejado: VP = VA = CR = 188 h no acumulado S1–S7.
 
-**Avanço desde o SR2:** a PSW concluiu as rotas em memória que faltavam (Ofertas, Atividades e Disciplinas) e concluiu D14 (APIs de fluxo em memória). O MongoDB (D13.5) continua não iniciado. No SR2, D12 tinha 4 h restantes e D13 tinha 6 h restantes (3 entidades faltando), totalizando 10 h adicionais. D14 (8 h) foi concluída no período. D13.5 (8 h) permanece não iniciada.
+**Avanço desde o SR2:** a PSW concluiu as rotas em memória que faltavam (Ofertas, Atividades e Disciplinas) e concluiu D14 (APIs de fluxo em memória). O PostgreSQL (D13.5) continua não iniciado. No SR2, D12 tinha 4 h restantes e D13 tinha 6 h restantes (3 entidades faltando), totalizando 10 h adicionais. D14 (8 h) foi concluída no período. D13.5 (8 h) permanece não iniciada.
 
 ## 1. Situação geral
 
 | Dimensão | Cor | Métrica e valor | Limites usados | Justificativa / evidência |
 |---|---|---|---|---|
-| Escopo | 🔴 Vermelho | 0 de 16 pacotes verificados; 13 pendentes; 3 não demonstrados | Vermelho: menos de 80% verificado ou pacote crítico não demonstrado | D12, D13 e D14 foram concluídas em memória, mas D13.5 (MongoDB) não começou. Os pacotes do M1 continuam sem resolução desde o SR1. Nenhum pacote foi aceito formalmente. Fonte: seção 2. |
+| Escopo | 🔴 Vermelho | 0 de 16 pacotes verificados; 13 pendentes; 3 não demonstrados | Vermelho: menos de 80% verificado ou pacote crítico não demonstrado | D12, D13 e D14 foram concluídas em memória, mas D13.5 (PostgreSQL) não começou. Os pacotes do M1 continuam sem resolução desde o SR1. Nenhum pacote foi aceito formalmente. Fonte: seção 2. |
 | Prazo | 🔴 Vermelho | IDP acumulado = 0,83; IDP do período S8–S11 = 0,58 | Vermelho: IDP < 0,85 | O M2 planejado para 10/11 não foi entregue. D13.5 deveria ter terminado em 13/10 e não começou. D14 foi concluída com atraso e em memória. O caminho crítico está travado em D13.5. Fonte: seções 3, 6 e 7. |
 | Custo | 🟡 Amarelo | IDC acumulado = 0,99; IDC do período S8–S11 = 0,97 | Verde: IDC ≥ 0,95; Amarelo: 0,85–0,95; Vermelho: < 0,85 | O IDC próximo de 1 é puxado pela conclusão de G09–G11 da GPTI, não pelo avanço do caminho crítico técnico. O custo não é o problema principal; o prazo e o escopo são. Há risco de custo adicional para concluir D13.5–D19. Fonte: seções 6 e 8. |
 
 **Respostas às três perguntas do relatório:**
 
 1. **O caminho crítico ainda entrega o M2 na data planejada?**  
-   **Não.** D13.5 (migração MongoDB) não começou. D15 a D19 continuam não iniciadas. A data planejada do M2 PSW era 10/11/2026 e já passou. Sem banco e sem capacidade PSW restante, o M2 não é alcançável na data original.
+   **Não.** D13.5 (migração PostgreSQL) não começou. D15 a D19 continuam não iniciadas. A data planejada do M2 PSW era 10/11/2026 e já passou. Sem banco e sem capacidade PSW restante, o M2 não é alcançável na data original.
 
 2. **O valor agregado mostra trabalho feito no ritmo e no custo planejados?**  
-   **No ritmo, não.** IDP acumulado = 0,83 e IDP do período S8–S11 = 0,58. **No custo, aproximadamente sim no acumulado**, com IDC = 0,99, mas esse número é mascarado porque a GPTI concluiu suas atividades de gestão enquanto a PSW não avançou no caminho crítico técnico (MongoDB).
+   **No ritmo, não.** IDP acumulado = 0,83 e IDP do período S8–S11 = 0,58. **No custo, aproximadamente sim no acumulado**, com IDC = 0,99, mas esse número é mascarado porque a GPTI concluiu suas atividades de gestão enquanto a PSW não avançou no caminho crítico técnico (PostgreSQL).
 
 3. **As horas que faltam cabem na capacidade que resta até o M2?**  
    **Não.** Restam **70 h** para concluir o ONT: **54 h de PSW** e **16 h de GPTI/G12**. A capacidade PSW restante após 16/11 é **0 h**, porque a S12 PSW era 10/11. A GPTI ainda tem 16 h até 30/11. O déficit de PSW é de **54 h**.
@@ -46,12 +46,12 @@
 | 1.4.5 | Interface de disciplinas (administrador) | Administrador cadastra, consulta, altera e exclui disciplina. | Pendente | Nada feito desde o SR1 | Samuel |
 | 1.4.6 | Fluxo integrado do M1 | Os fluxos de 1.4.1 a 1.4.5 funcionam em conjunto. | Pendente | Depende de 1.4.3 e 1.4.4 | Geovanne |
 | 1.4.7 | Demonstração do M1 | A demonstração da semana 8 executa o roteiro. | Não demonstrado | Sem registro de demonstração/aceite | Gabriel |
-| 1.5.1 | API de oportunidades | CRUD persiste no MongoDB e rejeita oportunidade sem data de encerramento. | Pendente | CRUD em memória concluído; MongoDB não iniciado | Marina |
-| 1.5.2 | API de candidaturas | Candidatura registrada e visível para o aluno. | Pendente | CRUD e fluxo em memória concluídos; MongoDB não iniciado | Marina |
-| 1.5.3 | API de apoio acadêmico | Oferta sem disciplina ou horário não é gravada. | Pendente | CRUD e fluxo em memória concluídos; MongoDB não iniciado | Mina |
-| 1.5.4 | API de agendamento | Agendamento confirmado para aluno e monitor. | Pendente | CRUD e fluxo em memória concluídos; MongoDB não iniciado | Geovanne |
-| 1.5.5 | API de atividades complementares | Atividade salva com comprovante e horas. | Pendente | CRUD em memória concluído; MongoDB não iniciado | Samuel |
-| 1.5.6 | API de disciplinas | CRUD de disciplinas restrito ao perfil administrador. | Pendente | CRUD em memória concluído; falta MongoDB e verificação de perfil | Samuel |
+| 1.5.1 | API de oportunidades | CRUD persiste no PostgreSQL e rejeita oportunidade sem data de encerramento. | Pendente | CRUD em memória concluído; PostgreSQL não iniciado | Marina |
+| 1.5.2 | API de candidaturas | Candidatura registrada e visível para o aluno. | Pendente | CRUD e fluxo em memória concluídos; PostgreSQL não iniciado | Marina |
+| 1.5.3 | API de apoio acadêmico | Oferta sem disciplina ou horário não é gravada. | Pendente | CRUD e fluxo em memória concluídos; PostgreSQL não iniciado | Mina |
+| 1.5.4 | API de agendamento | Agendamento confirmado para aluno e monitor. | Pendente | CRUD e fluxo em memória concluídos; PostgreSQL não iniciado | Geovanne |
+| 1.5.5 | API de atividades complementares | Atividade salva com comprovante e horas. | Pendente | CRUD em memória concluído; PostgreSQL não iniciado | Samuel |
+| 1.5.6 | API de disciplinas | CRUD de disciplinas restrito ao perfil administrador. | Pendente | CRUD em memória concluído; falta PostgreSQL e verificação de perfil | Samuel |
 | 1.5.7 | Cálculo de horas complementares | Total de horas exibido corretamente. | Pendente | Depende de 1.5.5 e da decisão Q-01 | Samuel |
 | 1.5.8 | Autenticação e perfis | Rota protegida recusa chamada sem usuário e diferencia aluno, monitor e administrador. | Não demonstrado | D15.1 e D15.2 não iniciadas | Mina |
 | 1.5.9 | Persistência de domínio | Oportunidades, agendamentos, disciplinas e atividades continuam após reiniciar a API. | Não demonstrado | D13.5 não iniciada | Samuel |
@@ -65,12 +65,12 @@
    **Sim.** O avanço desde o SR2 está dentro de D12, D13 e D14. Não foi identificado trabalho novo fora da EAP neste período.
 
 3. **O que foi entregue atende ao aceite do dicionário?**  
-   **Não.** O critério de 1.5.9 exige persistência após reiniciar a API; o MongoDB não foi iniciado. Os pacotes 1.5.1 a 1.5.7 permanecem pendentes de verificação com banco. 1.5.8 e 1.5.9 não foram demonstrados.
+   **Não.** O critério de 1.5.9 exige persistência após reiniciar a API; o PostgreSQL não foi iniciado. Os pacotes 1.5.1 a 1.5.7 permanecem pendentes de verificação com banco. 1.5.8 e 1.5.9 não foram demonstrados.
 
 ## 3. Cronograma
 
 **Data-base:** 16/11/2026. **Unidade de duração restante:** horas-pessoa (h).  
-**Situação:** "Concluída" = critério do dicionário verificado; "Concluída em memória" = funcionalidade pronta no simulador, sem MongoDB; "Não iniciada" = 0 h apontadas.
+**Situação:** "Concluída" = critério do dicionário verificado; "Concluída em memória" = funcionalidade pronta no simulador, sem PostgreSQL; "Não iniciada" = 0 h apontadas.
 
 ### 3.1 Atividades
 
@@ -78,7 +78,7 @@
 |---|---|---|---|---|---|---|---|---|
 | D12.1–D12.4 | Base backend (Express) | Marina, Geovanne, Mina e Samuel | 06/10 (S8) | 06/10 (S8) | 06/10 | 16/11 | 0 | Concluída em memória |
 | D13.1–D13.4 | API CRUD por entidade (memória) | Marina, Geovanne, Mina e Samuel | 06/10 (S8) | 06/10 (S8) | 06/10 | 16/11 | 0 | Concluída em memória (7 de 7 entidades) |
-| D13.5.1–D13.5.4 | Migração para MongoDB | Marina, Geovanne, Mina e Samuel | 13/10 (S9) | 13/10 (S9) | — | — | 8 | Não iniciada |
+| D13.5.1–D13.5.4 | Migração para PostgreSQL | Marina, Geovanne, Mina e Samuel | 13/10 (S9) | 13/10 (S9) | — | — | 8 | Não iniciada |
 | D14.1 | API fluxo — Candidatura | Marina | 13/10 (S9) | 27/10 (S10) | 27/10 | 16/11 | 0 | Concluída em memória (atrasada) |
 | D14.2 | API fluxo — Agendamento e Atendimento | Geovanne | 13/10 (S9) | 13/10 (S9) | 13/10 | 16/11 | 0 | Concluída em memória (atrasada) |
 | D14.3 | API fluxo — Oferta de Apoio | Mina | 13/10 (S9) | 13/10 (S9) | 13/10 | 16/11 | 0 | Concluída em memória (atrasada) |
@@ -117,13 +117,13 @@
 
 **Unidade:** horas-pessoa (h). **Data-base:** 16/11/2026.  
 **Regra de crédito adotada:** 100% para atividades concluídas e verificadas; 50/50 para atividades em andamento com entregas parciais observáveis; 0% para não iniciadas. G11 recebe 100% porque sua entrega é este próprio relatório.  
-**Justificativa:** D12, D13 e D14 foram concluídas em memória e recebem 100% nesta tabela, mas **não contam como aceite do M2** porque a persistência MongoDB não foi entregue. Atividades não iniciadas recebem 0%.
+**Justificativa:** D12, D13 e D14 foram concluídas em memória e recebem 100% nesta tabela, mas **não contam como aceite do M2** porque a persistência PostgreSQL não foi entregue. Atividades não iniciadas recebem 0%.
 
 | ID | Atividade | Responsável | Esf. plan. (h) | Horas gastas (h) | Esf. rest. (h) | Regra / % | VA (h) | CR (h) | Fonte / cálculo do VA |
 |---|---|---|---:|---:|---:|---|---:|---:|---|
 | D12 | Base backend (Express) | Marina, Geovanne, Mina e Samuel | 8 | 8 | 0 | 100% | 8 | 8 | Concluída em memória (4 h no SR2 + 4 h no período) |
 | D13 | API CRUD por entidade (memória) | Marina, Geovanne, Mina e Samuel | 10 | 10 | 0 | 100% | 10 | 10 | 7 de 7 entidades em memória (4 h no SR2 + 6 h no período) |
-| D13.5 | Migração para MongoDB | Marina, Geovanne, Mina e Samuel | 8 | 0 | 8 | 0/100 | 0 | 0 | Não iniciada |
+| D13.5 | Migração para PostgreSQL | Marina, Geovanne, Mina e Samuel | 8 | 0 | 8 | 0/100 | 0 | 0 | Não iniciada |
 | D14.1 | API fluxo — Candidatura | Marina | 3,5 | 3,5 | 0 | 100% | 3,5 | 3,5 | Concluída em memória (atrasada) |
 | D14.2 | API fluxo — Agendamento e Atendimento | Geovanne | 2,5 | 2,5 | 0 | 100% | 2,5 | 2,5 | Concluída em memória (atrasada) |
 | D14.3 | API fluxo — Oferta de Apoio | Mina | 2 | 2 | 0 | 100% | 2 | 2 | Concluída em memória (atrasada) |
@@ -278,16 +278,16 @@ O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa, 
 
 ### 10.1 O que foi verificado
 
-- **D12 (Express base):** aplicação sobe com o manual; rotas de verificação respondem sem acesso direto ao MongoDB.
+- **D12 (Express base):** aplicação sobe com o manual; rotas de verificação respondem sem acesso direto ao PostgreSQL.
 - **D13 (APIs CRUD em memória):** as 7 entidades (Oportunidades, Candidaturas, Agendamentos, Atendimentos, Ofertas de Apoio, Atividades e Disciplinas) respondem em memória. O CRUD está completo em memória, mas **não persiste após reiniciar a API** — o critério do dicionário de 1.5.9 não foi atendido.
-- **D14 (APIs de fluxo em memória):** Candidatura, Agendamento/Atendimento e Oferta de Apoio têm rota de fluxo funcional em memória. Passou em memória; não passou contra MongoDB.
+- **D14 (APIs de fluxo em memória):** Candidatura, Agendamento/Atendimento e Oferta de Apoio têm rota de fluxo funcional em memória. Passou em memória; não passou contra PostgreSQL.
 - **G09, G10 e G11:** entregues.
 
 ### 10.2 O que não foi verificado
 
 - **1.5.9 (persistência de domínio):** não demonstrado. Depende de D13.5, que não foi iniciada.
 - **1.5.8 (autenticação e perfis):** não demonstrado. D15.1 e D15.2 não foram iniciadas.
-- **1.5.7 (cálculo de horas):** não demonstrado. Depende de 1.5.5 com MongoDB e da decisão Q-01.
+- **1.5.7 (cálculo de horas):** não demonstrado. Depende de 1.5.5 com PostgreSQL e da decisão Q-01.
 - **1.4.7 (demonstração do M1):** não demonstrado. Não há registro de demonstração da entrega atual para o patrocinador.
 - **Aceite formal do M1:** não existe. O SR1 recomendou rejeição de 1.4.3, 1.4.4 e 1.4.6; nada foi resolvido até o corte.
 - **Verificação independente do M2:** não foi realizada. Este relatório é a verificação interna da GPTI e não substitui a verificação do patrocinador.
@@ -298,10 +298,10 @@ O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa, 
 - **Q-02** (botão "Candidatar-se"): aberta. Impacto baixo.
 - **Q-03** (botão "Criar oferta" para aluno): aberta. Impacto baixo.
 - **Q-04** (perfis de acesso em Apoio Acadêmico): aberta. Bloqueia 1.5.8.
-- **Q-05** (MongoDB não iniciado): aberta. Bloqueia todo o M2.
-- **Q-06** (D13 faltando 3 entidades): resolvida em memória; falta MongoDB.
+- **Q-05** (PostgreSQL não iniciado): aberta. Bloqueia todo o M2.
+- **Q-06** (D13 faltando 3 entidades): resolvida em memória; falta PostgreSQL.
 - **Q-07** (D15–D18 não iniciadas): parcialmente resolvida (D14 concluída); D15–D18 continuam não iniciadas.
-- **Q-09** (create não funcional em Agendamento/Atendimento): resolvida em memória; falta MongoDB.
+- **Q-09** (create não funcional em Agendamento/Atendimento): resolvida em memória; falta PostgreSQL.
 
 ### 10.4 Recomendação de qualidade
 
@@ -316,7 +316,7 @@ O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa, 
 | ID | Risco | Prob. | Impacto | Status em 16/11 | Evidência / resposta | Dono |
 |---|---|---:|---:|---|---|---|
 | RT02 | Defeitos em regras de negócio | Média | Alto | **Materializado** | Q-01, Q-03 e Q-04 abertas; regras de horas e perfis sem fechamento. Resposta: fechar Q-01 a Q-04 antes de iniciar D15–D19 | Samuel / Mina |
-| RT03 | Contratos divergentes entre frontend e API | Média | Médio | Monitorado | D13 e D14 em memória concluídas; falta contrato com MongoDB. Resposta: validar contrato no início de D13.5 | Marina |
+| RT03 | Contratos divergentes entre frontend e API | Média | Médio | Monitorado | D13 e D14 em memória concluídas; falta contrato com PostgreSQL. Resposta: validar contrato no início de D13.5 | Marina |
 | RT04 | Falha de persistência | Média | Médio | **Não testado** | D13.5 não iniciada; nenhum teste de persistência executado. Resposta: incluir teste de reinício da API como critério de D13.5 | Samuel |
 | RG02 | Indisponibilidade de aluno | Média | Alto | **Materializado** | PSW sem capacidade restante após 16/11; S12 PSW já passou. Resposta: decisão D-01 (corte ou extensão) | Gabriel |
 | RG03 | Escopo fora da EAP | Média | Médio | Controlado | Nada novo fora da EAP no período. Resposta: manter controle de mudanças | Guilherme |
@@ -339,13 +339,13 @@ O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa, 
 | Q-02 | Botão "Candidatar-se" em oportunidade já candidatada | 1.4.2 / REQ-02 | Marina | 16/11 | Baixo impacto em escopo | Aberta |
 | Q-03 | Botão "Criar oferta" visível para aluno | 1.4.3 / REQ-07 | Mina | 16/11 | Baixo impacto em escopo | Aberta |
 | Q-04 | Perfis de acesso em Apoio Acadêmico (monitor agenda) | 1.4.3 / REQ-04 e REQ-07 | Mina | 16/11 | Bloqueia 1.5.8 | Aberta |
-| Q-05 | D13.5 (migração MongoDB) não iniciada | 1.5.9 / REQ-01 a REQ-09 | Marina | 16/11 | Bloqueia todo o M2 | Aberta |
-| Q-06 | D13 incompleto: Ofertas, Atividades e Disciplinas | 1.5.3, 1.5.5, 1.5.6 | Mina, Samuel | 16/11 | Resolvida em memória; falta MongoDB | Resolvida parcialmente |
+| Q-05 | D13.5 (migração PostgreSQL) não iniciada | 1.5.9 / REQ-01 a REQ-09 | Marina | 16/11 | Bloqueia todo o M2 | Aberta |
+| Q-06 | D13 incompleto: Ofertas, Atividades e Disciplinas | 1.5.3, 1.5.5, 1.5.6 | Mina, Samuel | 16/11 | Resolvida em memória; falta PostgreSQL | Resolvida parcialmente |
 | Q-07 | D15 a D18 não iniciadas | 1.5.4, 1.5.7, 1.5.8 | Marina, Geovanne, Mina, Samuel | 16/11 | D15–D18 continuam bloqueando o M2 | Aberta |
 | Q-08 | Nada do SR1 foi resolvido | 1.4.1 a 1.4.7 | Todos | 16/11 | Escopo do M1 continua pendente | Aberta |
-| Q-09 | Agendamento e Atendimento com create não funcional | 1.5.4 / REQ-04 | Geovanne | 16/11 | Resolvida em memória após Ofertas; falta MongoDB | Resolvida parcialmente |
+| Q-09 | Agendamento e Atendimento com create não funcional | 1.5.4 / REQ-04 | Geovanne | 16/11 | Resolvida em memória após Ofertas; falta PostgreSQL | Resolvida parcialmente |
 | Q-10 | M2 não entregue em 10/11 | Cronograma / M2 | Gabriel | 16/11 | Prazo vermelho; exige decisão do patrocinador | Aberta |
-| Q-11 | D14 concluída com atraso e em memória | 1.5.2, 1.5.3, 1.5.4 | Marina, Geovanne, Mina | 16/11 | Atraso no caminho crítico; MongoDB pendente | Aberta |
+| Q-11 | D14 concluída com atraso e em memória | 1.5.2, 1.5.3, 1.5.4 | Marina, Geovanne, Mina | 16/11 | Atraso no caminho crítico; PostgreSQL pendente | Aberta |
 | Q-12 | Commits da GPTI concentrados em Erick até o SR2 | Engajamento / comunicação | Erick | 16/11 | Sem impacto direto em escopo; melhoria de rastreabilidade | Em tratamento: todos passam a commitar |
 
 ## 13. Mudanças solicitadas
@@ -379,7 +379,7 @@ O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa, 
 
 | Pacote removido | Esforço | Efeito no aceite |
 |---|---:|---|
-| D13.5 — Migração para MongoDB | 8 h | 1.5.9 não é atendido; persistência fica como trabalho futuro |
+| D13.5 — Migração para PostgreSQL | 8 h | 1.5.9 não é atendido; persistência fica como trabalho futuro |
 | D15.1 — Autenticação aluno/monitor | 3,5 h | 1.5.8 não é atendido |
 | D15.2 — Autenticação administrador | 5,5 h | 1.5.8 não é atendido |
 | D16.1 — Lógica de Oferta de Apoio | 2,5 h | 1.5.3 fica com CRUD em memória, sem regra verificada |
@@ -400,7 +400,7 @@ O apontamento individual segue a alocação do Plano: G09 com 4,5 h por pessoa, 
 
 | Pacote mantido | Esforço | O que entrega |
 |---|---:|---|
-| D12 — Base backend (Express) | 8 h | API Express base, sem MongoDB |
+| D12 — Base backend (Express) | 8 h | API Express base, sem PostgreSQL |
 | D13 — API CRUD por entidade (memória) | 10 h | CRUD em memória das 7 entidades |
 | D14 — APIs de fluxo em memória | 8 h | Candidatura, Agendamento/Atendimento e Oferta de Apoio em memória |
 | **Total mantido** | **26 h** | M2 revisado = "frontend do M1 + API em memória", com 1.5.1 a 1.5.9 como trabalho futuro |

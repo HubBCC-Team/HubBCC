@@ -25,7 +25,7 @@ Os objetivos só se realizam plenamente em uma implantação futura. O projeto d
 
 ## 4. Solução proposta
 
-Desenvolver o HubBCC, uma plataforma web que reúne, em um único ambiente, oportunidades acadêmicas, ofertas de apoio (monitorias e tutorias), disciplinas do curso e o registro de atividades complementares dos alunos do BCC, com o objetivo de reduzir a dispersão atual e dar aos alunos um ponto único de consulta e acompanhamento. A solução será construída com frontend em React/JavaScript e backend em JavaScript com Express e MongoDB, organizada em módulos de oportunidades, candidaturas, apoio acadêmico, disciplinas e atividades complementares, de modo que cada parte possa evoluir de forma independente sem comprometer o restante.
+Desenvolver o HubBCC, uma plataforma web que reúne, em um único ambiente, oportunidades acadêmicas, ofertas de apoio (monitorias e tutorias), disciplinas do curso e o registro de atividades complementares dos alunos do BCC, com o objetivo de reduzir a dispersão atual e dar aos alunos um ponto único de consulta e acompanhamento. A solução será construída com frontend em React/JavaScript e backend em JavaScript com Express e PostgreSQL, organizada em módulos de oportunidades, candidaturas, apoio acadêmico, disciplinas e atividades complementares, de modo que cada parte possa evoluir de forma independente sem comprometer o restante.
 
 O acesso será segmentado por três perfis (aluno, monitor/tutor e administrador), de modo que cada usuário enxergue as funções que lhe cabem e o administrador seja responsável pela manutenção do cadastro de disciplinas. A plataforma será construída de forma incremental ao longo de 12 semanas, com entregas parciais que permitem validar cada fluxo antes de avançar para o próximo.
 

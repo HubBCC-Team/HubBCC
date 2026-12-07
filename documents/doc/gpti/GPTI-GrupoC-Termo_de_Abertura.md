@@ -42,7 +42,7 @@ Os objetivos abaixo são do sistema. Quem mede é a equipe GPTI, com ciência do
 - Sistema de agendamento para monitorias/tutorias.
 - Gerenciamento de disciplinas (cadastro, consulta, alteração e exclusão pelo perfil administrador).
 - Registro e consulta de atividades complementares.
-- Frontend em React/JavaScript e backend em JavaScript/Express/MongoDB.
+- Frontend em React/JavaScript e backend em JavaScript/Express/PostgreSQL.
 - Testes funcionais, documentação essencial e demonstração das entregas.
 
 ### Fora do escopo inicial
@@ -60,7 +60,7 @@ Os objetivos abaixo são do sistema. Quem mede é a equipe GPTI, com ciência do
 O desenvolvimento será incremental:
 
 1. **Frontend:** React e JavaScript.
-2. **Backend:** API em JavaScript com Express, regras de negócio e MongoDB.
+2. **Backend:** API em JavaScript com Express, regras de negócio e PostgreSQL.
 3. **Integração:** frontend conectado à API própria no marco final.
 
 O sistema possui três perfis de acesso: **aluno**, **monitor/tutor** e **administrador**. O administrador é responsável pelo cadastro e manutenção das disciplinas do curso; monitor e aluno usam os demais módulos.
@@ -72,13 +72,13 @@ Como a equipe está aprendendo as tecnologias, o plano reserva tempo para capaci
 | Marco | Prazo previsto | Entregáveis e critérios de aceite preliminares |
 |---|---:|---|
 | **M1 — Frontend dos fluxos priorizados** | Semana letiva 8: GPTI em 05/10/2026 e PSW em 06/10/2026 | Escopo inicial definido por PSW e validado por GPTI; fluxos de frontend implementados em React; navegação e validações básicas demonstráveis. Aceite registrado pela equipe GPTI com ciência do patrocinador. |
-| **M2 — Sistema integrado ao backend próprio** | Semana letiva 12: PSW em 10/11/2026; aceite de GPTI em 30/11/2026 | Frontend conectado à API Express; persistência em MongoDB; fluxos prioritários ponta a ponta; testes, documentação e demonstração final. Aceite registrado pela equipe GPTI com ciência do patrocinador. |
+| **M2 — Sistema integrado ao backend próprio** | Semana letiva 12: PSW em 10/11/2026; aceite de GPTI em 30/11/2026 | Frontend conectado à API Express; persistência em PostgreSQL; fluxos prioritários ponta a ponta; testes, documentação e demonstração final. Aceite registrado pela equipe GPTI com ciência do patrocinador. |
 
 ## 6. Requisitos de alto nível e critérios gerais de sucesso
 
 - O sistema deve demonstrar consulta de oportunidades, candidatura, ofertas de apoio, agendamento, cadastro de disciplinas pelo administrador e registro de atividades complementares.
-- Os dados persistidos devem ser validados e acessados pelo backend; o frontend não deve conectar diretamente ao MongoDB.
-- A entrega final deve substituir o mock do backend próprio pela API Express/MongoDB do projeto. Deve demonstrar persistência e tratamento dos principais erros dos fluxos implementados.
+- Os dados persistidos devem ser validados e acessados pelo backend; o frontend não deve conectar diretamente ao PostgreSQL.
+- A entrega final deve substituir o mock do backend próprio pela API Express/PostgreSQL do projeto. Deve demonstrar persistência e tratamento dos principais erros dos fluxos implementados.
 - O aceite de cada pacote está no dicionário da EAP.
 - O êxito será avaliado pela entrega dos marcos, pelo atendimento aos fluxos priorizados, pelo aceite interno da equipe GPTI e pelo aprendizado técnico documentado.
 
@@ -104,7 +104,7 @@ O patrocinador cancela o projeto, ou o encerra antes do M2, se ocorrer uma desta
 ### Restrições
 
 - Duração-alvo de três meses e dedicação parcial de 5 h/semana por participante.
-- A equipe está aprendendo React, JavaScript, Express e MongoDB.
+- A equipe está aprendendo React, JavaScript, Express e PostgreSQL.
 - Não haverá envolvimento de áreas administrativas da instituição na definição ou validação inicial do escopo.
 - A equipe não está autorizada a acessar sistemas, credenciais, dados ou infraestrutura institucional.
 - A implantação real depende de revisão de segurança, privacidade, infraestrutura, acessibilidade, operação e aprovação institucional.
