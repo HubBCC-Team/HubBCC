@@ -79,6 +79,159 @@
 
 ---
 
+## 3. Cronograma
+
+**Data-base:** 07/12/2026. **Unidade de duração restante:** horas-pessoa (h).  
+**Situação:** "Concluída" = critério de verificação atendido. "Concluída em memória" = funcionalidade pronta no simulador. "Em andamento (parcial)" = entrega parcial observável, sem conclusão comprovada. "Não iniciada" = 0 h apontadas.
+
+### 3.1 Atividades
+
+**Datas técnicas:** data de autoria do primeiro commit diretamente ligado à atividade no histórico de `2160327`. Para o fim, foi usada a data do commit que materializa a entrega técnica identificável. “—” indica encerramento sem evidência suficiente. Em D13.5, os commits `0872d5a` e `5372831` cobrem agendamentos, atendimentos, atividades e disciplinas. O teste local aplicou as quatro migrações versionadas e confirmou a consulta de ofertas após reiniciar a API.
+
+| ID | Atividade | Responsável | Início plan. | Fim plan. | Início real | Fim real | Dur. rest. (h) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| D12.1–D12.4 | Base backend (Express) | Marina, Geovanne, Mina e Samuel | 06/10 (S8) | 06/10 (S8) | 13/10 (`fc93d58`) | 13/10 (`9ad8334`) | 0 | Concluída em memória (SR3: 16/11) |
+| D13.1–D13.4 | API CRUD por entidade (memória) | Marina, Geovanne, Mina e Samuel | 06/10 (S8) | 06/10 (S8) | 13/10 (`34dabc7`) | — (CRUD em memória de disciplinas sem alteração em `3d9c360`) | 0 | Concluída em memória (16/11, SR3); superada pela persistência de D13.5 |
+| D13.5.1–D13.5.4 | Migração da persistência para PostgreSQL (Prisma) | Marina, Geovanne, Mina e Samuel | 13/10 (S9) | 13/10 (S9) | 19/11 (`8d2f860`, oportunidades e candidaturas) | 30/11 (`4920f65`, última migração, de ofertas) | 0 | Concluída (1.5.9 verificado) |
+| D14.1 | API fluxo — Candidatura | Marina | 13/10 (S9) | 27/10 (S10) | 13/10 (`3dfb11f`) | 19/11 (`b8e4ce7`) | 0 | Concluída (atrasada) |
+| D14.2 | API fluxo — Agendamento e Atendimento | Geovanne | 13/10 (S9) | 13/10 (S9) | 18/10 (`bb71b13`) | 24/11 (`51ac9f5`, `0872d5a`) | 0 | Concluída (atrasada) |
+| D14.3 | API fluxo — Oferta de Apoio | Mina | 13/10 (S9) | 13/10 (S9) | 03/11 (`da95514`) | 30/11 (`4920f65`, `a6f28fb`) | 0 | Concluída (atrasada) |
+| D15.1 | Autenticação — aluno e monitor | Mina | 27/10 (S10) | 03/11 (S11) | 19/11 (`b8e4ce7`) | 19/11 (`b8e4ce7`) | 0 | Concluída (atrasada) |
+| D15.2 | Autenticação — administrador | Samuel | 13/10 (S9) | 27/10 (S10) | 19/11 (`b8e4ce7`) | 01/12 (`5a12d8e`, escrita de disciplinas restrita a admin) | 0 | Concluída (atrasada) |
+| D16.1 | Lógica de Oferta de Apoio | Mina | 27/10 (S10) | 03/11 (S11) | 03/11 (`da95514`) | 30/11 (`4920f65`, `a6f28fb`) | 0 | Concluída (atrasada) |
+| D16.2 | Lógica de Atividade Complementar | Samuel | 27/10 (S10) | 03/11 (S11) | 02/11 (`3d9c360`) | — (upload corrigido em `3d34c6c`, regra de horas ainda pendente) | 1,75 | Em andamento (parcial) |
+| D17.1 | Validações — Oportunidade e Candidatura | Marina | 27/10 (S10) | 03/11 (S11) | 13/10 (`3dfb11f`, validações de candidatura) | 19/11 (`b8e4ce7`, após schemas de `23d63cb`) | 0 | Concluída (atrasada) |
+| D17.2 | Validações — Agendamento e Atendimento | Geovanne | 27/10 (S10) | 03/11 (S11) | 18/10 (`bb71b13`) | 24/11 (`51ac9f5`, com schemas em `53bd90c` e `283d2b6`) | 0 | Concluída (atrasada) |
+| D17.3 | Validações — Oferta de Apoio | Mina | 03/11 (S11) | 03/11 (S11) | 03/11 (`da95514`) | 30/11 (`a6f28fb`, filtro sobre a API persistente) | 0 | Concluída (atrasada) |
+| D17.4 | Validações — Atividade e Disciplina | Samuel | 03/11 (S11) | 03/11 (S11) | 02/11 (`3d9c360`) | 01/12 (`5a12d8e`, `3d34c6c`) | 0 | Concluída (atrasada) |
+| D18.1 | Integrações e regras de Atendimento | Geovanne | 27/10 (S10) | 03/11 (S11) | 18/10 (`280ec3e`, vínculo com agendamento) | 01/12 (`5a07245`, integração do frontend) | 0 | Concluída (atrasada) |
+| D18.2 | Integrações e regras de Disciplina | Samuel | 03/11 (S11) | 10/11 (S12) | 02/11 (`21d5b71`, regras do simulador integradas à interface existente) | 01/12 (`5a12d8e`, escrita restrita a admin) | 0 | Concluída (atrasada) |
+| D19.1 | Integração e testes M2 — Oportunidade/Candidatura | Marina | 03/11 (S11) | 10/11 (S12) | 19/11 (`8d2f860`) | — (cobertura de integração M2 sem conclusão comprovada) | 2,75 | Em andamento (parcial) |
+| D19.2 | Integração e testes M2 — Agendamento/Atendimento | Geovanne | 03/11 (S11) | 10/11 (S12) | 24/11 (`f013da7`, testes e integração) | — (último ajuste de integração em `5a07245`, conclusão dos testes sem comprovação) | 1 | Em andamento (parcial) |
+| D19.3 | Integração e testes M2 — Oferta de Apoio | Mina | 10/11 (S12) | 10/11 (S12) | 30/11 (`4920f65`, integração persistente) | — (`a6f28fb` ajusta filtros, validação M2 pela interface sem comprovação) | 1,5 | Em andamento (parcial) |
+| D19.4 | Integração e testes M2 — Atividade/Disciplina | Samuel | 10/11 (S12) | 10/11 (S12) | 27/11 (`5372831`, integração e Playwright) | — (ajuste em `5a12d8e`, evidência de teste completo sem confirmação) | 0,75 | Em andamento (parcial) |
+| G09 | Status 1 — escopo e tempo | Erick, Gabriel, Guilherme e Rafael | 26/10 (S9) | 26/10 (S9) | 26/10 | 26/10 | 0 | Concluída |
+| G10 | Status 2 — custos e recursos | Erick, Gabriel, Guilherme e Rafael | 09/11 (S10) | 09/11 (S10) | 02/11 | 16/11 | 0 | Concluída |
+| G11 | Status 3 — stakeholders e riscos | Erick, Gabriel, Guilherme e Rafael | 16/11 (S11) | 16/11 (S11) | 16/11 | 16/11 | 0 | Concluída |
+| G12 | Encerramento e lições aprendidas | Erick, Gabriel, Guilherme e Rafael | 30/11 (S12) | 30/11 (S12) | 30/11 | 07/12 | 0 | Concluída (este SR4 e o Termo de Encerramento) |
+
+G13 não existe no cronograma: as horas deste SR4 foram apontadas em G12 (Plano: Rafael, G12, "Consolidação e arquivo").
+
+**Total de duração restante:** PSW **7,75 h** (D16.2 1,75 + D19.1 2,75 + D19.2 1 + D19.3 1,5 + D19.4 0,75); GPTI **0 h**. Total **7,75 h**.
+
+### 3.2 Caminho crítico e data do M2
+
+- **Caminho crítico planejado:** D03 → D04 → D05 → D08 → D10 → D11 → M1 → D12/D13 → D13.5 → D14 → D16 → D17 → D18 → D19 → M2.
+- **Caminho crítico atualizado em 07/12:** D12/D13 (memória) → D14 em memória → **D13.5 (19/11 a 30/11)** → D14, D15, D16.1, D17 e D18 fechadas entre 19/11 e 01/12 → **D16.2 e D19.1 a D19.4 abertas** → M2.
+- **Dependências e calendários considerados:** término-início padrão; PSW 4,5 h/semana por aluno; GPTI 4 h/semana por aluno a partir da S4. Calendário extra: três semanas de PSW (17/11, 24/11 e 01/12) autorizadas pelo patrocinador.
+- **Atividades que entraram no crítico no período:** D13.5 (início só em 19/11), D16, D17, D18 e D19. D19 acabou como último elo e é a única atividade crítica que não fechou.
+- **Data planejada do M2:** PSW em 10/11/2026; aceite GPTI em 30/11/2026.
+- **Data prevista / data real do M2 pelo caminho crítico:** execução técnica encerrada em **01/12/2026** (último commit de integração `5a07245`), com 21 dias de atraso sobre a data planejada da PSW (extensão de 10/11 para 01/12). A verificação da GPTI foi feita em 07/12.
+- **Base do cálculo:** a data é o último commit ligado às atividades do caminho crítico (D13.5 a D19). Ela não vem do IDP.
+
+---
+
+## 4. Valor agregado por atividade
+
+**Unidade:** horas-pessoa (h). **Data-base:** 07/12/2026.  
+**Regra de crédito adotada:** mantida a regra do SR3: 100% para atividade concluída e verificada; 50/50 para atividade em andamento com entrega parcial observável; 0% para não iniciada.  
+**Justificativa:** a regra continua servindo ao projeto porque D13.5 e D15 a D18 foram verificadas em execução e recebem 100%, e D16.2 e D19.1 a D19.4 têm entrega parcial sem teste completo e recebem 50%. As horas gastas seguem o apontamento individual do Plano (a PSW trabalhou as horas alocadas, nas semanas autorizadas). D12, D13 e D14 já tinham 100% no SR3 e a regra de crédito não mudou.
+
+| ID | Atividade | Responsável | Esf. plan. (h) | Horas gastas (h) | Esf. rest. (h) | Regra / % | VA (h) | CR (h) | Fonte / cálculo do VA |
+|---|---|---|---:|---:|---:|---|---:|---:|---|
+| D12 | Base backend (Express) | Marina, Geovanne, Mina e Samuel | 8 | 8 | 0 | 100% | 8 | 8 | Concluída; mantida do SR3 |
+| D13 | API CRUD por entidade (memória) | Marina, Geovanne, Mina e Samuel | 10 | 10 | 0 | 100% | 10 | 10 | Concluída; mantida do SR3 |
+| D13.5 | Migração da persistência (PostgreSQL/Prisma) | Marina, Geovanne, Mina e Samuel | 8 | 8 | 0 | 100% | 8 | 8 | 1.5.9 verificado em 07/12 (reinício da API); 4 migrações aplicadas |
+| D14.1 | API fluxo — Candidatura | Marina | 3,5 | 3,5 | 0 | 100% | 3,5 | 3,5 | 1.5.2 verificado |
+| D14.2 | API fluxo — Agendamento e Atendimento | Geovanne | 2,5 | 2,5 | 0 | 100% | 2,5 | 2,5 | 1.5.4 verificado |
+| D14.3 | API fluxo — Oferta de Apoio | Mina | 2 | 2 | 0 | 100% | 2 | 2 | 1.5.3 verificado |
+| D15.1 | Autenticação — aluno e monitor | Mina | 3,5 | 3,5 | 0 | 100% | 3,5 | 3,5 | 1.5.8 verificado (401 sem token; 403 por perfil) |
+| D15.2 | Autenticação — administrador | Samuel | 5,5 | 5,5 | 0 | 100% | 5,5 | 5,5 | 1.5.8 verificado (admin cadastra, 201) |
+| D16.1 | Lógica de Oferta de Apoio | Mina | 2,5 | 2,5 | 0 | 100% | 2,5 | 2,5 | 1.5.3 verificado |
+| D16.2 | Lógica de Atividade Complementar | Samuel | 3,5 | 3,5 | 1,75 | 50/50 → 50% | 1,75 | 3,5 | Upload e resumo funcionam; regra de horas pendente (Q-01); 3,5 × 50% |
+| D17.1 | Validações — Oportunidade e Candidatura | Marina | 4,5 | 4,5 | 0 | 100% | 4,5 | 4,5 | 400 sem `prazoInscricao`, 201 com dados válidos |
+| D17.2 | Validações — Agendamento e Atendimento | Geovanne | 3,5 | 3,5 | 0 | 100% | 3,5 | 3,5 | Schemas e rota de agendamento verificados |
+| D17.3 | Validações — Oferta de Apoio | Mina | 2,5 | 2,5 | 0 | 100% | 2,5 | 2,5 | 400 sem disciplina e com grade vazia |
+| D17.4 | Validações — Atividade e Disciplina | Samuel | 1,5 | 1,5 | 0 | 100% | 1,5 | 1,5 | Upload e CRUD de disciplina validados |
+| D18.1 | Integrações e regras de Atendimento | Geovanne | 5,5 | 5,5 | 0 | 100% | 5,5 | 5,5 | Agendamento visível a aluno e monitor |
+| D18.2 | Integrações e regras de Disciplina | Samuel | 1,5 | 1,5 | 0 | 100% | 1,5 | 1,5 | Escrita só admin; 403 para aluno e monitor |
+| D19.1 | Integração e testes M2 — Oportunidade/Candidatura | Marina | 5,5 | 5,5 | 2,75 | 50/50 → 50% | 2,75 | 5,5 | API e interface de oportunidades verificadas; fluxo de candidatura pela interface segue pendente (1.4.2); 5,5 × 50% |
+| D19.2 | Integração e testes M2 — Agendamento/Atendimento | Geovanne | 2 | 2 | 1 | 50/50 → 50% | 1 | 2 | API verificada; Q-04 aberta; 2 × 50% |
+| D19.3 | Integração e testes M2 — Oferta de Apoio | Mina | 3 | 3 | 1,5 | 50/50 → 50% | 1,5 | 3 | API verificada; Q-03 aberta; 3 × 50% |
+| D19.4 | Integração e testes M2 — Atividade/Disciplina | Samuel | 1,5 | 1,5 | 0,75 | 50/50 → 50% | 0,75 | 1,5 | Interface de disciplinas verificada; teste Playwright de atividades interrompido; 1,5 × 50% |
+| G09 | Status 1 — escopo e tempo | Erick, Gabriel, Guilherme e Rafael | 16 | 18 | 0 | 100% | 16 | 18 | Concluída em 26/10 (4,5 h por pessoa) |
+| G10 | Status 2 — custos e recursos | Erick, Gabriel, Guilherme e Rafael | 16 | 16 | 0 | 100% | 16 | 16 | Concluída em 16/11 |
+| G11 | Status 3 — stakeholders e riscos | Erick, Gabriel, Guilherme e Rafael | 16 | 16 | 0 | 100% | 16 | 16 | Concluída em 16/11 |
+| G12 | Encerramento e lições aprendidas | Erick, Gabriel, Guilherme e Rafael | 16 | 16 | 0 | 100% | 16 | 16 | Este SR4 e o Termo de Encerramento |
+| **Total S8–S12** |  |  | **144** | **146** | **7,75** |  | **136,25** | **146** |  |
+
+*(S8–S12: PSW 80 h planejadas, 80 h gastas, VA 72,25 h; GPTI 64 h planejadas, 66 h gastas, VA 64 h.)*
+
+---
+
+## 5. Totais de VP, VA e CR
+
+### 5.1 Acumulado do projeto (em horas)
+
+| Medida | SR3 (16/11) — referência | SR4 (07/12) | Origem / cálculo |
+|---|---:|---:|---|
+| **VP** — Valor Planejado | 316 | **332** | S1–S7 reconstituído (188 h) + S8–S12 (144 h). Todas as atividades vencem até 30/11, logo VP = ONT. Sem mudança de linha de base aprovada |
+| **VA** — Valor Agregado | 262 | **324,25** | 188 h + 136,25 h (seção 4) |
+| **CR** — Custo Real | 264 | **334** | 188 h + 146 h (seção 4) |
+| **ONT** — Orçamento no Término | 332 | **332** | 188 h PSW + 144 h GPTI. Sem mudança aprovada que o altere |
+| **Esforço restante bottom-up** | 70 | **7,75** | Soma da coluna "Esf. rest." da seção 4 |
+
+### 5.2 Em reais — taxa-sombra R$ 18,8461538/h
+
+| Medida | SR3 (R$) | SR4 (R$) | Cálculo |
+|---|---:|---:|---|
+| **VP** | 5.955,38 | **6.256,92** | 332 × R$ 18,8461538 |
+| **VA** | 4.937,69 | **6.110,87** | 324,25 × R$ 18,8461538 |
+| **CR** | 4.975,38 | **6.294,62** | 334 × R$ 18,8461538 |
+| **ONT** | 6.256,92 | **6.256,92** | 332 × R$ 18,8461538 |
+
+---
+
+## 6. Variações e índices
+
+**Data-base:** 07/12/2026. **Fonte:** totais da seção 5. **Base de cálculo:** VP = 332 h, VA = 324,25 h, CR = 334 h, ONT = 332 h; taxa-sombra R$ 18,8461538/h.
+
+| Indicador | Fórmula | SR3 (referência) | Substituição (h) | Resultado (h) | Resultado (R$) | Interpretação |
+|---|---|---:|---|---:|---:|---|
+| **VPr** — Variação de prazo | VA − VP | −54 h | 324,25 − 332 | **−7,75 h** | **−R$ 146,06** | Faltam 7,75 h de trabalho planejado: D16.2 e D19.1 a D19.4 |
+| **VC** — Variação de custo | VA − CR | −2 h | 324,25 − 334 | **−9,75 h** | **−R$ 183,75** | 2 h a mais em G09 e 7,75 h apontadas sem crédito de VA |
+| **IDP** — Índice de desempenho de prazo | VA ÷ VP | 0,83 | 324,25 ÷ 332 | **0,98** | — | Acima do limite de controle de 0,85; recuperação de 0,83 para 0,98 com as semanas extras |
+| **IDC** — Índice de desempenho de custo | VA ÷ CR | 0,99 | 324,25 ÷ 334 | **0,97** | — | Verde pelo acumulado; cai pelo VA parcial de D16.2 e D19 |
+
+**Índices do período S8–S12 (só o que foi medido, sem S1–S7 reconstituídas):**
+
+| Indicador | Fórmula | SR3 (S8–S11) | Substituição (h) | Resultado |
+|---|---|---:|---|---:|
+| IDP do período | VA(S8–S12) ÷ VP(S8–S12) | 0,58 | 136,25 ÷ 144 | **0,95** |
+| IDC do período | VA(S8–S12) ÷ CR(S8–S12) | 0,97 | 136,25 ÷ 146 | **0,93** |
+
+**Leitura dos índices:** o IDP do período subiu de 0,58 para 0,95 porque as 54 h de PSW paradas no SR3 foram executadas nas semanas extras; ele mede o ritmo acumulado, não o atraso de 21 dias do M2 (seção 3.2). O IDC do período (0,93) é menor que o acumulado (0,97): o acumulado é sustentado pelas 188 h reconstituídas. O SR3 alertou que o IDC era mascarado pela GPTI; agora G09 a G12 estão fechadas e o IDC reflete também o trabalho técnico: **causa do desvio:** 7,75 h de PSW foram gastas em D16.2 e D19 sem teste completo (Q-13), e G09 foi apontada em 18 h contra 16 h planejadas. Não houve apontamento parcial ou tardio na PSW além do retroativo de S11–S12 autorizado em D-03.
+
+---
+
+## 7. Previsão e custo final
+
+**Data-base:** 07/12/2026. **Fonte:** ONT, CR e IDC das seções 5 e 6; esforço restante da seção 4.
+
+| Medida | Fórmula aplicada | Valores usados | Premissa da conta | Resultado |
+|---|---|---|---|---|
+| **ENT** — Estimativa no término | CR + (ONT − VA) | 334 + (332 − 324,25) | O desvio foi pontual e o restante seria feito ao custo planejado | **341,75 h** = **R$ 6.440,67** |
+| **EPT** — Estimativa para terminar | ENT − CR | 341,75 − 334 | Só o trabalho que não será feito neste projeto | **7,75 h** = **R$ 146,06** |
+| **VNT** — Variação no término | ONT − ENT | 332 − 341,75 | Negativo | **−9,75 h** = **−R$ 183,75** |
+| **IDPT** — *(opcional)* Índice de desempenho para o término | (ONT − VA) ÷ (ONT − CR) | (332 − 324,25) ÷ (332 − 334) | Eficiência necessária para fechar no ONT | **−3,88** (não aplicável: o CR já passou do ONT) |
+
+**Custo final real do projeto (CR final):** **334 h = R$ 6.294,62**.  
+**Premissa da conta:** o projeto fecha em 07/12 e as 7,75 h restantes não serão executadas nele; vão como trabalho futuro (D-06). O CR final é 334 h. ENT e EPT descrevem o custo do escopo completo, ou seja, o que o trabalho futuro custaria ao planejado.
+
+**Comparação das previsões:** ONT ÷ IDC = 332 ÷ 0,9708 = 342,0 h; bottom-up (CR + esforço restante) = 334 + 7,75 = 341,75 h. A diferença é de 0,25 h. A bottom-up é mais confiável, porque o restante é conhecido atividade por atividade (D16.2 e D19) e a previsão por índice supõe desvio proporcional que não existe.
+
+---
+
 ## 14. Decisões do patrocinador
 
 **Data-base:** 07/12/2026.
@@ -101,3 +254,17 @@
 | D-07 | Ciência do encerramento para liberar a equipe e arquivar | A: dar ciência e arquivar; B: manter aberto | 0 | Sem efeito | R$ 0 | **Recomendação:** A, depois de D-05 e D-06 | Diogo; 07/12/2026 (limite do Termo) |
 
 **Alavancas consideradas (aula 9):** **escopo:** corte de D13.5 a D19 (MUD-04, 54 h) foi proposto e não usado. **Prazo:** extensão de três semanas de PSW (17/11 a 01/12, de 10/11 para 01/12) usada; efeito: +54 h de capacidade. **Custo:** sem acréscimo ao ONT. **Reserva:** contingência (56 h) e reserva gerencial (R$ 511,86) intactas. **Recursos:** a GPTI não pôde absorver trabalho de PSW (competências diferentes).
+
+---
+
+## 15. Posição final por área (insumo para o termo de encerramento)
+
+| Área | Indicador final | Resultado | Causa do desvio, em uma frase |
+|---|---|---|---|
+| Escopo | Pacotes verificados ÷ 16 | 9 ÷ 16 (56%); 6 pendentes; 1 não demonstrado | Q-01 a Q-04 ficaram sem decisão e a verificação final não coube nas horas. |
+| Prazo | IDP final; data real do M2 | IDP 0,98 (período 0,95); M2 em 01/12 (+21 dias, extensão de 10/11 para 01/12) | D13.5 só começou em 19/11 e deixou D16 a D19 para as semanas extras. |
+| Custo | IDC final; CR final (h e R$) | IDC 0,97 (período 0,93); CR 334 h = R$ 6.294,62 (ONT 332 h) | G09 em 18 h contra 16 h e 7,75 h de PSW sem crédito de VA. |
+| Qualidade | Defeitos abertos / limitações | Q-01 a Q-04, 1.5.6 e Q-13 | Testes de integração ficaram para o fim e não fecharam. |
+| Recursos | Horas apontadas × planejadas | 146 × 144 h (PSW 80 × 80; GPTI 66 × 64); restam 7,75 h sem capacidade | O planejado coube em horas, mas fora do calendário original. |
+| Riscos | Materializados; tratados; reserva consumida | 6 materializados; 4 tratados; 2 abertos (RT02 e RG08); reserva 0 h | O risco de capacidade da PSW se materializou e foi tratado pela extensão. |
+| Partes interessadas e comunicações | Equipe engajada; comunicações do período | 8 ÷ 8 integrantes engajados; alinhamento com a PSW e envio do SR ao patrocinador executados | A equipe entregou o que o plano previa. |
