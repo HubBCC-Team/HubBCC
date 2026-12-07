@@ -137,6 +137,30 @@ Os pacotes dos grupos 1.1 a 1.3 não foram verificados um a um nos status report
 - **M2 (D-05):** a GPTI recomenda **aceite parcial, listando o que ficou de fora** (opção B do SR4). **Não recomenda** aceite contra o dicionário original, pois há 6 pacotes pendentes e 1 não demonstrado.
 - **Esclarecimento sobre o "escopo revisado".** O SR4 chama a opção B de "escopo revisado (MUD-07)". A MUD-07 estendeu o prazo da PSW e **não removeu escopo** ("sem corte"). Portanto, aqui, "aceite parcial" significa: dicionário original, menos os itens da seção 5, listados como limitação. Nenhum pacote foi retirado do escopo por mudança aprovada.
 
+## 5. Pendências com dono e data
+
+Questão aberta não se arquiva como feita. Cada item abaixo é **trabalho futuro**, fora das horas deste projeto. O SR4 registra o dono de cada item e diz que a **data é pactuada com o patrocinador**. Por isso a coluna de data está em branco para o patrocinador preencher; **nenhuma data foi inventada**.
+
+| ID | Pendência, em uma frase | Pacotes | Dono | Esforço conhecido | Data (patrocinador) |
+|---|---|---|---|---|---|
+| Q-01 | Decidir se o total de horas conta só as aprovadas e quem aprova (MUD-01 e MUD-02) | 1.4.4, 1.5.7 | Samuel | 1,75 h (D16.2) | __/__/____ |
+| Q-02 | Botão "Candidatar-se" some, desabilita ou muda quando já houve candidatura | 1.4.2 | Marina | sem estimativa | __/__/____ |
+| Q-03 | Botão "Criar oferta" oculto ou desabilitado para aluno | 1.4.3 | Mina | sem estimativa | __/__/____ |
+| Q-04 | Monitor pode ou não agendar para si; alinhar API e interface | 1.4.3, 1.5.8 | Mina | sem estimativa | __/__/____ |
+| 1.4.5 | Campo Período não é salvo pela API de disciplinas | 1.4.5 | Samuel | sem estimativa | __/__/____ |
+| 1.5.6 | Aluno consulta `GET /disciplinas/:id`. Decidir: restringir ao admin ou ajustar o critério, já que "Filtrar disciplina" é caso de uso do aluno | 1.5.6 | Samuel | sem estimativa | __/__/____ |
+| Q-13 | Concluir integração e testes do M2 e o teste Playwright de atividades | 1.4.6, 1.6.5, 1.7.1 | Geovanne (1.7.1: Marina) | 7,75 h no total (D19.1 2,75 h Marina; D19.2 1 h Geovanne; D19.3 1,5 h Mina; D19.4 0,75 h Samuel) | __/__/____ |
+| Q-08 | Demonstração do M1 e ressalvas do SR1 | 1.4.6, 1.4.7 | Geovanne (1.4.7: Gabriel) | sem estimativa | __/__/____ |
+| 1.7.4 | Documentar como criar as contas de monitor e administrador na base de demonstração (hoje o README diz que a equipe as disponibiliza) | 1.7.4 | Samuel | sem estimativa | __/__/____ |
+
+**Soma do esforço conhecido de PSW:** 7,75 h (D16.2 1,75 + D19.1 2,75 + D19.2 1 + D19.3 1,5 + D19.4 0,75). Q-02, Q-03, Q-04, 1.4.5, 1.5.6 e 1.7.4 não têm horas estimadas nos documentos.
+
+**Mudanças a regularizar antes da assinatura:**
+
+| Mudança | Situação | Dono | Ação |
+|---|---|---|---|
+| MUD-03 — recuperação de senha, fora da EAP | Pendente | Guilherme (A-14) | Decisão registrada pelo patrocinador (incluir ao escopo ou retirar) |
+
 ## 6. Desempenho final por área
 
 **Cálculos e fontes:** [SR4](GPTI-GrupoC-Status_Report_4.md) (data-base 07/12/2026). Horas-pessoa; taxa-sombra R$ 18,8461538/h; regra de crédito: 100% concluída e verificada, 50/50 em andamento com entrega parcial, 0% não iniciada.
@@ -189,3 +213,64 @@ Os pacotes dos grupos 1.1 a 1.3 não foram verificados um a um nos status report
 | Áreas administrativas e TI | Sem contato operacional | Coerente com o plano | — |
 
 **Horas por pessoa (SR4):** Marina, Geovanne, Mina e Samuel, 20 h apontadas contra 20 h planejadas cada; Erick, Gabriel, Guilherme e Rafael, 36,5 h contra 36 h cada. O SR4 reporta o engajamento de forma agregada; o enquadramento individual não consta nos documentos consultados.
+
+## 7. Mudanças, questões e riscos no fechamento
+
+### 7.1 Mudanças (registro final)
+
+| ID | Mudança | Decisão | Efeito |
+|---|---|---|---|
+| MUD-01 | Regra de horas só com aprovadas | Pendente | Vai ao trabalho futuro (Q-01) |
+| MUD-02 | Fluxo de aprovação de horas | Pendente | Vai ao trabalho futuro (Q-01) |
+| MUD-03 | Recuperação de senha (fora da EAP) | Pendente | **A regularizar antes da assinatura** (A-14) |
+| MUD-04 | Corte de escopo do M2 (54 h) | Não aplicada | Prejudicada por D-01 |
+| MUD-05 | Adiantamento do G10 em 1 semana | **Aprovada** | VP do G10 entrou no corte do SR3 |
+| MUD-06 | Replanejamento do M2 sem extensão | Não aplicada | Prejudicada por D-01 |
+| MUD-07 | Extensão da capacidade PSW por 3 semanas, sem corte | **Aprovada** (D-01) | Prazo da PSW de 10/11 para 01/12; ONT inalterado |
+
+
+### 7.2 Riscos (registro final)
+
+| ID | Risco | Situação final | Resposta e desfecho |
+|---|---|---|---|
+| RT02 | Defeitos em regras de negócio | **Materializado, aberto** | Q-01 a Q-04 e Q-13 sem fechamento; transferido ao trabalho futuro |
+| RT03 | Contratos divergentes frontend–API | Encerrado (não ocorreu) | Frontend ligado às rotas; respostas conferidas em 07/12 |
+| RT04 | Falha de persistência | Encerrado (não ocorreu) | Teste de reinício da API passou |
+| RG02 | Indisponibilidade de aluno | Materializado e tratado | Extensão de 54 h (D-01) |
+| RG03 | Escopo fora da EAP | Controlado | MUD-03 pendente de decisão |
+| RG05 | Decisão de marco atrasa | Materializado e tratado | D-01 escalada com prazo 19/11 e decidida |
+| RG06 | Déficit de capacidade PSW até o M2 | Materializado e tratado | 54 h executadas; restam 7,75 h |
+| RG07 | Atraso em cascata de D13.5 sobre D16–D19 | Materializado e tratado | D13.5 concluída em 30/11; D19 parcial |
+| RG08 | Verificação final incompleta | **Materializado, aberto** | 7,75 h sem capacidade; transferido ao trabalho futuro |
+| RT01 | Aprendizagem em React, Express e banco de dados | Encerrado (não ocorreu como impedimento) | A equipe aprendeu as tecnologias |
+| RT05 | Código de IA não explicável | Encerrado (não ocorreu) | — |
+| RG01 | Regras mudam após S4 | Encerrado (não ocorreu) | Nenhuma mudança de regras registrada após a S4 |
+| RG04 | Artefato da AV1 rejeitado | Encerrado (não ocorreu) | A AV1 foi aceita |
+
+**Reservas.** A contingência (56 h) e a reserva gerencial (R$ 511,86) não foram usadas. As 54 h da extensão já estavam dentro do ONT.
+
+## 8. Lições aprendidas
+
+### 8.1 O que não deu certo e o que muda
+
+| # | Fato (com data) | Causa | O que foi feito | O que muda no próximo projeto |
+|---|---|---|---|---|
+| L1 | A migração de persistência (D13.5), prevista para 13/10, estava "não iniciada" no SR2 (02/11) e no SR3 (16/11); começou em 19/11 | Causa imediata: a decisão D-01 só saiu em 19/11, e D13.5 trava D14 a D19 no caminho crítico. | Extensão de 54 h; D13.5 priorizada e concluída em 30/11 | Atividade crítica sem início na janela prevista vira questão **na semana seguinte**, com opções de decisão, e não só no relatório seguinte |
+| L2 | Q-01 a Q-04, abertas no SR1 (06/10), seguiam abertas em 07/12; o prazo proposto era 15/10 | No SR1 os prazos eram "propostas para pactuação, não compromissos assumidos" pela PSW (SR1) | A-03 do SR3 (fechar até 19/11) não foi concluída | Questão nasce com dono **e data pactuados** com quem executa; sem pactuação não vale como prazo |
+| L3 | Testes de integração (D19) e Playwright não fecharam; restam 7,75 h (SR4, 07/12) | Os testes ficaram para o fim do cronograma (SR4) | Pendência transferida ao trabalho futuro (Q-13) | Testar a cada incremento, com critério de pronto acordado, e não só no último elo do caminho crítico |
+| L4 | A medição de horas só começou na S8 (06/10); S1 a S7 foram reconstituídas como o planejado | O apontamento por aluno e atividade foi combinado depois do SR1 (instrução do SR1) | Apontamento individual da S8 em diante; retroativo de S11–S12 autorizado (D-03) | Combinar o apontamento por aluno e atividade **na semana 1**; o CR de antes da medição não é dado real |
+| L5 | Commits da GPTI ficaram concentrados em Erick até o SR2 (Q-12) | Erick era o responsável por commitar | A-06: todos commitam desde o SR3, cumprida | Autoria distribuída desde o primeiro documento, para a evidência de cada pessoa existir desde o início |
+
+### 8.2 O que deu certo e pode ser repetido
+
+| # | Fato (com data) | Causa do sucesso | Uso |
+|---|---|---|---|
+| L7 | Em 16/11 o SR3 pediu a decisão D-01 até 19/11, com opções, efeito em horas, prazo e custo; o patrocinador decidiu a extensão e D13.5 começou no mesmo dia | A decisão veio com opções, efeito em horas e prazo, e com data limite | Repetir o formato de pedido de decisão (opções, efeito em horas, prazo e custo, data limite) |
+| L8 | As 54 h estenderam o prazo da PSW em 21 dias com custo adicional zero ao ONT; as reservas ficaram intactas | A estimativa de capacidade do Plano já continha essas horas; o problema foi o calendário, não o esforço | Estimativa que se mostrou real: 146 h gastas contra 144 h planejadas em S8–S12 (+1,4%). Reaproveitar a técnica bottom-up e o nivelamento do Plano |
+| L9 | A verificação executando o software, com o manual do repositório e o critério do dicionário, achou defeitos que a demonstração não mostraria (SR1, 06/10; SR4, 07/12) | Critério observável por pacote no dicionário da EAP | Manter critério observável por pacote e verificar executando |
+| L10 | A regra de crédito de valor agregado (100% / 50/50 / 0%) foi mantida do SR3 ao SR4 e tornou os índices comparáveis | Regra escrita no relatório e não alterada | Reaproveitar a regra e o modelo de tabela de VA dos SR2 a SR4 |
+
+### 8.3 Onde a lição fica guardada
+
+As lições ficam neste próprio documento, que é arquivado conforme a seção 10.
+
