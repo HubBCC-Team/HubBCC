@@ -31,4 +31,4 @@ Data de status 16/11/2026. Atualiza escopo, cronograma, caminho crítico, valor 
 
 ## Encerramento
 
-Não há termo de encerramento nesta branch, e o link do Teams desta leva não trouxe outro caminho. A nota desse documento não entra aqui.
+Não há termo de encerramento na branch `chore/docs-gpti`, e o link do Teams desta leva não trouxe outro caminho. O prazo deste documento segue até 18:30 de 07/12. A nota dele entra nesta devolutiva se o arquivo estiver no repositório até lá.
