@@ -232,6 +232,104 @@ G13 não existe no cronograma: as horas deste SR4 foram apontadas em G12 (Plano:
 
 ---
 
+## 10. Controle de qualidade e verificação
+
+**Data-base:** 07/12/2026. **Método:** verificação estática e dinâmica do repositório com o manual de instalação, em cópia isolada com PostgreSQL local, conferindo o critério do dicionário por pacote, como no SR3.
+
+### 10.1 O que foi verificado
+
+- **1.5.1 a 1.5.5, 1.5.8 e 1.5.9:** passaram em execução na API local (400/201, 401/403, GETs após reinício, PDF do comprovante). Evidência: `8d2f860`, `b8e4ce7`, `4920f65`, `a6f28fb`, `51ac9f5`, `0872d5a`, `5372831`, `5a12d8e`, `3d34c6c`.
+- **Persistência:** quatro migrações versionadas aplicadas em PostgreSQL; registros de oportunidade, agendamento, disciplina e atividade permaneceram após reiniciar a API.
+- **Interface 1.4.x:** os fluxos completos de oportunidades (1.4.1) e disciplinas (1.4.5) passaram em Chromium com API Express e PostgreSQL locais. Os demais fluxos seguem com o status da seção 2.
+- **Suíte Chromium versionada:** 1 teste passou (redirecionamento sem login) e 1 foi interrompido no seletor de e-mail.
+
+### 10.2 O que não foi verificado
+
+- **1.4.7 (demonstração do M1):** sem registro da apresentação da semana 8. O Dicionário da EAP menciona o roteiro, com o percurso de navegação do item 1.2.6 como referência possível.
+- **Aceite formal do M1:** não existe nos documentos GPTI consultados.
+- **Verificação independente do M2 pelo patrocinador:** sem registro. Este relatório é a verificação interna da GPTI.
+- **Teste de ponta a ponta de atividades complementares:** interrompido no seletor de e-mail antes do upload.
+
+### 10.3 Defeitos e limitações abertos no fechamento
+
+- **Q-01** (regra de horas): bloqueia 1.5.7 e 1.4.4. Limitação a listar (1.7.3).
+- **Q-02** (botão "Candidatar-se"): 1.4.2.
+- **Q-03** (botão "Criar oferta" para aluno): 1.4.3.
+- **Q-04** (monitor agenda para si): 1.4.3 e REQ-07.
+- **1.4.5:** o formulário pede Período, mas a API não salva esse campo. O valor voltou vazio ao editar.
+- **1.5.6:** aluno autenticado obteve 200 na consulta direta ao cadastro, embora o critério reserve o CRUD ao admin. O caso de uso de filtro de monitorias por disciplina é previsto para o aluno e hoje usa a listagem dessa API.
+- **Q-13** (verificação final incompleta, D16.2 e D19).
+
+### 10.4 Recomendação de qualidade
+
+**Aceitar condicional contra escopo revisado** (MUD-07), com os defeitos acima listados como limitação, conforme 1.7.3. **Não recomendar aceite contra o dicionário original:** 6 pacotes pendentes e 1 não demonstrado.
+
+---
+
+## 11. Riscos monitorados
+
+**Data-base:** 07/12/2026. **Fonte:** registro de riscos do Plano (seção 6.3) e riscos do SR3.
+
+| ID | Risco | Prob. | Impacto | Status em 07/12 | Evidência / resposta | Dono |
+|---|---|---:|---:|---|---|---|
+| RT02 | Defeitos em regras de negócio | Média | Alto | **Materializado** | Q-01 a Q-04 e Q-13 abertas; regras de horas e perfis sem fechamento. Validações 400/403 verificadas em 07/12. Resposta: transferir ao trabalho futuro (D-06) | Samuel / Mina |
+| RT03 | Contratos divergentes entre frontend e API | Média | Médio | Encerrado | Frontend ligado às rotas da API e respostas conferidas em 07/12 | Marina |
+| RT04 | Falha de persistência | Média | Médio | Encerrado | Teste de reinício da API, critério de D13.5, passou: 4 migrações aplicadas e GETs com 200 após o reinício | Samuel |
+| RG02 | Indisponibilidade de aluno | Média | Alto | **Materializado e tratado** | PSW sem capacidade após 10/11. Resposta: extensão de 54 h (D-01), de 10/11 para 01/12, executada | Gabriel |
+| RG03 | Escopo fora da EAP | Média | Médio | Controlado | Recuperação de senha (MUD-03) segue pendente de decisão; nada novo fora da EAP. Resposta: regularizar (A-14) | Guilherme |
+| RG05 | Decisão de marco atrasa | Baixa | Médio | **Materializado e tratado** | D-01 escalada ao patrocinador com prazo de 19/11; patrocinador decidiu a extensão e D13.5 começou em 19/11 | Erick / Gabriel |
+| RG06 | Déficit de capacidade PSW até o M2 | Alta | Alto | **Materializado e tratado** | 54 h de déficit no SR3. Resposta: extensão sem corte; 54 h executadas, restam 7,75 h (D16.2 e D19) | Gabriel |
+| RG07 | Atraso em cascata de D13.5 sobre D16–D19 | Alta | Alto | **Materializado e tratado** | D13.5 priorizada após D-01 e concluída em 30/11; D15 a D18 fechadas até 01/12; D19 parcial | Gabriel |
+
+**Riscos novos identificados no período:**
+
+| ID | Risco | Prob. | Impacto | Status | Evidência / resposta | Dono |
+|---|---|---:|---:|---|---|---|
+| RG08 | Verificação final incompleta (D19 e testes de ponta a ponta) | Alta | Médio | **Materializado** | Teste Playwright interrompido; 7,75 h de D16.2 e D19 sem capacidade. Resposta: transferir como trabalho futuro (D-06) | Gabriel |
+
+**Situação de risco:** a extensão da PSW tratou RG02, RG05, RG06 e RG07 em horas, mas não evitou que D19 ficasse parcial, porque os testes de integração ficaram para o fim. RT02 e RG08 seguem abertos. A reserva de contingência (56 h) e a reserva gerencial (R$ 511,86) não foram usadas.
+
+## 12. Questões
+
+**Data-base:** 07/12/2026. **Fonte:** acompanhamento semanal da GPTI e verificação do M2.  
+**Destino possível no encerramento:** resolvida · convertida em mudança (ID) · transferida como trabalho futuro, com dono e data. Questão aberta não se arquiva como feita.  
+**Data do trabalho futuro:** a data de cada item transferido será pactuada com o patrocinador na decisão D-06 (seção 14.2).
+
+| ID | Questão | Pacote / REQ | Dono | Data | Impacto em escopo, prazo e custo | Status em 07/12 | Destino (com dono e data se transferida) |
+|---|---|---|---|---|---|---|---|
+| Q-01 | Regra das horas: atividades em análise e total por categoria | 1.4.4 / REQ-06 | Samuel | 16/11 | Bloqueia 1.5.7 e 1.4.4; 1,75 h de D16.2 | Aberta | Transferida como trabalho futuro (MUD-01 e MUD-02); dono Samuel; data a pactuar em D-06 |
+| Q-02 | Botão "Candidatar-se" em oportunidade já candidatada | 1.4.2 / REQ-02 | Marina | 16/11 | Baixo impacto em escopo | Aberta | Transferida como trabalho futuro; dono Marina; data a pactuar em D-06 |
+| Q-03 | Botão "Criar oferta" visível para aluno | 1.4.3 / REQ-07 | Mina | 16/11 | Baixo impacto em escopo | Aberta | Transferida como trabalho futuro; dono Mina; data a pactuar em D-06 |
+| Q-04 | Perfis de acesso em Apoio Acadêmico (monitor agenda para si) | 1.4.3 / REQ-04 e REQ-07 | Mina | 16/11 | Impacto em 1.5.8 menor: perfis verificados na API | Aberta | Transferida como trabalho futuro; dono Mina; data a pactuar em D-06 |
+| Q-05 | D13.5 (persistência) não iniciada | 1.5.9 / REQ-01 a REQ-09 | Marina | 16/11 | Bloqueava todo o M2 | Resolvida (D13.5 em 19/11 a 30/11, 1.5.9 verificado) | Resolvida |
+| Q-06 | D13 incompleto: Ofertas, Atividades e Disciplinas | 1.5.3, 1.5.5, 1.5.6 | Mina, Samuel | 16/11 | 1.5.3 e 1.5.5 verificados; 1.5.6 pendente | Resolvida parcialmente | 1.5.6: transferida como trabalho futuro; dono Samuel; data a pactuar em D-06 |
+| Q-07 | D15 a D18 não iniciadas | 1.5.4, 1.5.7, 1.5.8 | Marina, Geovanne, Mina, Samuel | 16/11 | D15 a D18 concluídas; 1.5.4 e 1.5.8 verificados; 1.5.7 pendente | Resolvida parcialmente | 1.5.7 vinculada a Q-01 |
+| Q-08 | Nada do SR1 foi resolvido | 1.4.1 a 1.4.7 | Todos | 16/11 | 2 verificados, 4 pendentes e 1 não demonstrado no M1 | Aberta | Transferida: Q-02 a Q-04 e demonstração do M1 (1.4.7); dono Geovanne; data a pactuar em D-06 |
+| Q-09 | Agendamento e Atendimento com create não funcional | 1.5.4 / REQ-04 | Geovanne | 16/11 | 1.5.4 verificado | Resolvida | Resolvida |
+| Q-10 | M2 não entregue em 10/11 | Cronograma / M2 | Gabriel | 16/11 | M2 executado até 01/12 (+21 dias, extensão de 10/11 para 01/12), sem custo acima do ONT | Resolvida com atraso | Aceite do M2 segue em D-05 |
+| Q-11 | D14 concluída com atraso e em memória | 1.5.2, 1.5.3, 1.5.4 | Marina, Geovanne, Mina | 16/11 | D14 persistida e verificada | Resolvida | Resolvida |
+| Q-12 | Commits da GPTI concentrados em Erick até o SR2 | Engajamento / comunicação | Erick | 16/11 | Rastreabilidade | Resolvida (todos commitam desde o SR3) | Resolvida |
+| Q-13 | Verificação final incompleta: D16.2 e D19.1 a D19.4 sem conclusão; teste Playwright interrompido | 1.4.4, 1.4.6, 1.6.5 e 1.7.1 | Marina, Geovanne, Mina, Samuel | 07/12 | 7,75 h restantes sem capacidade | Aberta | Transferida como trabalho futuro; dono Geovanne (1.7.1: Marina); data a pactuar em D-06 |
+
+---
+
+## 13. Mudanças solicitadas
+
+**Data-base:** 07/12/2026. **Fonte:** registro de mudanças do Plano e decisões do período.  
+**Regra:** mudança aprovada altera a linha de base daquela parte (citar o ID); mudança pendente não altera nada, vale o plano original. Trabalho fora da EAP, sem solicitação, entra aqui como mudança a regularizar antes do encerramento.
+
+| ID | Mudança | Motivo | Impacto em escopo, prazo e custo | Decisão | Status em 07/12 |
+|---|---|---|---|---|---|
+| MUD-01 | Regra de horas só com aprovadas | Q-01 | Altera semântica de REQ-06 | Pendente | Pendente; vai ao trabalho futuro (D-06) |
+| MUD-02 | Fluxo de aprovação de horas complementares | Q-01 | Novo fluxo ou tela; afeta REQ-06 e 1.4.4 | Pendente | Pendente; vai ao trabalho futuro (D-06) |
+| MUD-03 | Recuperação de senha | Funcionalidade fora da EAP original | Amplia escopo declarado do M1 | Pendente | A regularizar antes do encerramento (A-14) |
+| MUD-04 | Corte de escopo do M2 | Déficit de horas PSW sem extensão de prazo (SR3) | Nenhum pacote foi removido: o patrocinador escolheu a extensão em D-01 | Não aplicada | Prejudicada por D-01 |
+| MUD-05 | Adiantamento do cronograma em 1 semana (G10) | Decisão do patrocinador | VP do G10 entrou no corte do SR3 | Aprovada | Aprovada |
+| MUD-06 | Replanejamento do M2 após 10/11 sem extensão de prazo | M2 não entregue (SR3) | Substituída pela MUD-07 | Não aplicada | Prejudicada por D-01 |
+| MUD-07 | Extensão da capacidade PSW por 3 semanas (17/11, 24/11 e 01/12), sem corte | D-01 (SR3), déficit de 54 h | Escopo: sem corte. Prazo: M2 PSW estendido de 10/11 para 01/12 (+21 dias). Custo: +0 h no ONT (as 54 h estavam no ONT) | Aprovada pelo patrocinador | Aprovada (decisão D-01, até 19/11/2026; registrada neste SR4) |
+
+---
+
 ## 14. Decisões do patrocinador
 
 **Data-base:** 07/12/2026.
@@ -268,3 +366,33 @@ G13 não existe no cronograma: as horas deste SR4 foram apontadas em G12 (Plano:
 | Recursos | Horas apontadas × planejadas | 146 × 144 h (PSW 80 × 80; GPTI 66 × 64); restam 7,75 h sem capacidade | O planejado coube em horas, mas fora do calendário original. |
 | Riscos | Materializados; tratados; reserva consumida | 6 materializados; 4 tratados; 2 abertos (RT02 e RG08); reserva 0 h | O risco de capacidade da PSW se materializou e foi tratado pela extensão. |
 | Partes interessadas e comunicações | Equipe engajada; comunicações do período | 8 ÷ 8 integrantes engajados; alinhamento com a PSW e envio do SR ao patrocinador executados | A equipe entregou o que o plano previa. |
+
+---
+
+## 16. Próximas ações
+
+**Data-base:** 07/12/2026. **Prazo final de entrega do termo:** ideal 30/11; limite 07/12/2026.
+
+### 16.1 Ações do SR3 — estado em 07/12
+
+| ID | Ação | Responsável | Prazo | Estado em 07/12 | Evidência |
+|---|---|---|---|---|---|
+| A-01 | Decidir D-01, D-02 e D-03 | Diogo (patrocinador) | 19/11 | Concluída (D-01 por extensão, de 10/11 para 01/12) | Seção 14.1 |
+| A-02 | Registrar MUD-04 e MUD-06 no controle de mudanças | Guilherme | 20/11 | Concluída: ambas prejudicadas e MUD-07 registrada | Seção 13 |
+| A-03 | Fechar Q-01 a Q-04 | Samuel, Marina, Mina | 19/11 | **Não concluída**; as quatro seguem abertas e vão ao trabalho futuro | Seção 12 |
+| A-04 | Atualizar o cronograma conforme a decisão D-01 | Gabriel | 20/11 | Concluída | Seção 3 |
+| A-05 | Completar apontamento individual da PSW em S11–S12 | PSW + Rafael | 19/11 | Concluída | Seção 8 |
+| A-06 | Registrar commits de todos os integrantes da GPTI | Erick, Gabriel, Guilherme e Rafael | 20/11 | Concluída | Histórico do repositório (seção 9.1) |
+| A-07 | Atualizar registro de riscos e mudanças após a decisão D-01 | Guilherme | 20/11 | Concluída | Seções 11 e 13 |
+| A-08 | Comunicar a decisão D-01 à PSW | Rafael | 20/11 | Concluída | Seção 9.3 |
+| A-09 | Preparar o SR4 (fechamento) | Erick, Gabriel, Guilherme e Rafael | 30/11 | Concluída | Este relatório |
+
+### 16.2 Ações para o fechamento
+
+| ID | Ação | Responsável | Prazo | Resultado esperado / critério de conclusão | Estado |
+|---|---|---|---|---|---|
+| A-10 | Atualizar os documentos vivos para o estado final (plano, cronograma, planilha de valor agregado, registros de riscos, questões e mudanças) | Gabriel e Guilherme | 07/12/2026 | Nenhum documento fica sem a situação final do projeto | Em andamento |
+| A-11 | Transferir cada pendência com dono e data | Guilherme | 07/12/2026 | Questão aberta tem destino (futuro, com dono e data) | Em andamento |
+| A-12 | Entregar o Termo de Encerramento com campo de assinatura do patrocinador | Rafael | 07/12/2026 | Documento separado, linkando este SR4 e os documentos finais | Em andamento |
+| A-13 | Confirmar com a PSW o estado final do repositório (código, manual de execução) | Rafael | 07/12/2026 | PSW ciente do que entrou e do que ficou de fora | Em andamento |
+| A-14 | Regularizar MUD-03 com o patrocinador | Guilherme | 07/12/2026 | Recuperação de senha com decisão registrada | Em andamento |
