@@ -85,18 +85,18 @@ export async function cancelarAgendamento(id) {
   await api.delete(`/agendamentos/${id}`);
 }
 
-// PUT /agendamentos/:id
+// POST /agendamentos/:id
 export async function registrarAtendimento(
-  id,
+  agendamentoId,
   registro,
 ) {
-  const { data } = await api.put(
-    `/agendamentos/${id}`,
+  const { data } = await api.post(
+    "/atendimentos",
     {
-      situacao: "Realizado",
+      agendamentoId,
       registro: {
         ...registro,
-        registradoEm: new Date().toISOString(),
+        duracao: Number(registro.duracao),
       },
     },
   );
@@ -106,13 +106,16 @@ export async function registrarAtendimento(
 
 // PUT /agendamentos/:id
 export async function avaliarAtendimento(
-  id,
+  atendimentoId,
   avaliacao,
 ) {
   const { data } = await api.put(
-    `/agendamentos/${id}`,
+    `/atendimentos/${atendimentoId}`,
     {
-      avaliacao,
+      avaliacao: {
+        ...avaliacao,
+        nota: Number(avaliacao.nota),
+      },
     },
   );
 

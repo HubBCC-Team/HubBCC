@@ -168,22 +168,28 @@ export default function RegistrarAtendimento() {
     );
   }
 
-  function aoSalvar(registro) {
-    registrar.mutate(
-      {
-        id: agendamento.id,
-        registro,
+function aoSalvar(registro) {
+  registrar.mutate(
+    {
+      agendamentoId: agendamento.id,
+      registro,
+    },
+    {
+      onSuccess: () => {
+        toast.sucesso(
+          "Atendimento registrado com sucesso!",
+        );
+        navegar(-1);
       },
-      {
-        onSuccess: () => {
-          toast.sucesso(
-            "Atendimento registrado com sucesso!",
-          );
-          navegar(-1);
-        },
+      onError: (erro) => {
+        toast.erro(
+          erro.message ||
+            "Erro ao registrar atendimento.",
+        );
       },
-    );
-  }
+    },
+  );
+}
 
   function classeOpcao(valor) {
     const ativo = compareceu === valor;

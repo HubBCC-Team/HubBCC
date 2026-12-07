@@ -1,4 +1,4 @@
-/* ---------------------------------------------------------------------------
+  /* ---------------------------------------------------------------------------
    pages/agendamentos/MeusAgendamentos.jsx
 
    ALUNO:
@@ -337,7 +337,7 @@ export default function MeusAgendamentos() {
 
                   {!ehMonitor &&
                     item.situacao ===
-                      "Realizado" &&
+                      "Realizado" && item.atendimentoId &&// atletração verificar
                     !item.avaliacao && (
                       <Botao
                         tamanho="pequeno"
@@ -586,22 +586,28 @@ function FormAvaliar({
     });
   }
 
-  function aoConfirmar(avaliacao) {
-    avaliar.mutate(
-      {
-        id: agendamento.id,
-        avaliacao,
+function aoConfirmar(avaliacao) {
+  avaliar.mutate(
+    {
+      atendimentoId: agendamento.atendimentoId,
+      avaliacao,
+    },
+    {
+      onSuccess: () => {
+        toast.sucesso(
+          "Avaliacao enviada com sucesso!",
+        );
+        aoFechar();
       },
-      {
-        onSuccess: () => {
-          toast.sucesso(
-            "Avaliacao enviada com sucesso!",
-          );
-          aoFechar();
-        },
+      onError: (erro) => {
+        toast.erro(
+          erro.message ||
+            "Erro ao enviar avaliacao.",
+        );
       },
-    );
-  }
+    },
+  );
+}
 
   return (
     <form

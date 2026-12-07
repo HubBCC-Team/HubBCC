@@ -1,16 +1,4 @@
-/* ---------------------------------------------------------------------------
-   pages/atividades/FormularioAtividade.jsx
-   Formulario reaproveitado entre RegistrarAtividade e EditarAtividade.
-
-   REACT HOOK FORM + ZOD:
-   - register(): titulo, data, horas, descricao;
-   - categoria (cartoes clicaveis) e comprovante (upload) nao sao inputs
-     comuns: atualizam o formulario com setValue();
-   - o Zod exige comprovante, data nao futura e horas entre 1 e 200;
-   - erros do servidor aparecem no <Alerta>.
-   TANSTACK QUERY: useResumoHoras mostra o progresso na lateral.
---------------------------------------------------------------------------- */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,7 +7,6 @@ import { useAuth } from "../../contexts/useAuth";
 import { useToast } from "../../contexts/useToast";
 import { useResumoHoras } from "../../queries";
 import { atividadeSchema, TAMANHO_MAXIMO_COMPROVANTE } from "../../schemas/atividadeSchemas";
-import { arquivoParaBase64 } from "../../utils/imagem";
 import Cabecalho from "../../components/ui/Cabecalho";
 import Campo, { CampoTexto } from "../../components/ui/Campo";
 import Botao from "../../components/ui/Botao";
@@ -40,6 +27,8 @@ export default function FormularioAtividade({ valoresIniciais, aoSalvar, titulo,
   const { data: resumo } = useResumoHoras(usuario?.id);
 
   const [arrastando, setArrastando] = useState(false);
+  const [arquivoBruto, setArquivoBruto] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [tamanhoArquivo, setTamanhoArquivo] = useState(null);
 
   const {
@@ -58,23 +47,26 @@ export default function FormularioAtividade({ valoresIniciais, aoSalvar, titulo,
 
   const categoria = useWatch({ control, name: "categoria" });
   const comprovante = useWatch({ control, name: "comprovante" });
-  const comprovanteArquivo = useWatch({ control, name: "comprovanteArquivo" });
   const opcoes = { shouldDirty: true, shouldValidate: isSubmitted };
 
-  /* ------------------------ Upload (clique ou arrastar) ------------------------ */
-  async function processarArquivo(arquivo) {
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  function processarArquivo(arquivo) {
     if (!arquivo) return;
     if (arquivo.size > TAMANHO_MAXIMO_COMPROVANTE) {
       return toast.erro("Arquivo muito grande. O limite maximo e de 2 MB.");
     }
-    try {
-      const base64 = await arquivoParaBase64(arquivo);
-      setValue("comprovante", arquivo.name, opcoes);
-      setValue("comprovanteArquivo", base64, opcoes);
-      setTamanhoArquivo(arquivo.size);
-    } catch {
-      toast.erro("Erro ao processar o arquivo. Tente novamente.");
-    }
+
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+    setValue("comprovante", arquivo.name, opcoes);
+    setArquivoBruto(arquivo);
+    setTamanhoArquivo(arquivo.size);
+    setPreviewUrl(arquivo.type.startsWith("image/") ? URL.createObjectURL(arquivo) : null);
   }
 
   function aoSoltar(e) {
@@ -84,22 +76,25 @@ export default function FormularioAtividade({ valoresIniciais, aoSalvar, titulo,
   }
 
   function removerArquivo() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
     setValue("comprovante", "", opcoes);
-    setValue("comprovanteArquivo", "", opcoes);
+    setArquivoBruto(null);
+    setPreviewUrl(null);
     setTamanhoArquivo(null);
   }
 
-  /* --------------------------------- Envio --------------------------------- */
   async function aoEnviar(dados) {
     clearErrors("root.servidor");
     try {
-      await aoSalvar(dados);
+      const { comprovanteArquivo, ...dadosLimpos } = dados;
+      await aoSalvar({
+        ...dadosLimpos,
+        ...(arquivoBruto ? { arquivo: arquivoBruto } : {}),
+      });
     } catch (e) {
       setError("root.servidor", { message: e.message });
     }
   }
-
-  const ehPdf = comprovanteArquivo?.startsWith("data:application/pdf");
 
   return (
     <>
@@ -113,7 +108,6 @@ export default function FormularioAtividade({ valoresIniciais, aoSalvar, titulo,
 
       <form onSubmit={handleSubmit(aoEnviar)} noValidate className="grid gap-4 lg:grid-cols-3">
         <div className="cartao space-y-5 p-6 lg:col-span-2">
-          {/* Categoria */}
           <div>
             <p className="rotulo">Categoria</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -157,7 +151,6 @@ export default function FormularioAtividade({ valoresIniciais, aoSalvar, titulo,
 
           <CampoTexto rotulo="Descricao (opcional)" linhas={3} erro={errors.descricao?.message} {...register("descricao")} />
 
-          {/* Comprovante */}
           <div>
             <p className="rotulo">Comprovante (max: 2 MB)</p>
             {!comprovante ? (
@@ -193,8 +186,8 @@ export default function FormularioAtividade({ valoresIniciais, aoSalvar, titulo,
               <div className="flex items-center justify-between rounded-xl border border-slate-200 p-3 shadow-sm">
                 <div className="flex items-center gap-3 overflow-hidden">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
-                    {comprovanteArquivo && !ehPdf ? (
-                      <img src={comprovanteArquivo} alt="Miniatura" className="h-full w-full object-cover" />
+                    {previewUrl ? (
+                      <img src={previewUrl} alt="Miniatura" className="h-full w-full object-cover" />
                     ) : (
                       <FileText size={24} className="text-slate-400" />
                     )}

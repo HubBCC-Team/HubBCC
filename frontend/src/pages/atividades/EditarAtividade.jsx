@@ -1,17 +1,3 @@
-/* ---------------------------------------------------------------------------
-   pages/atividades/EditarAtividade.jsx
-   TELA - Editar atividade complementar ("/app/atividades/:id/editar").
-
-   CORRECOES em relacao a versao anterior:
-   - os campos agora CHEGAM PREENCHIDOS com a atividade salva (antes abriam
-     vazios, porque a tela nunca buscava a atividade);
-   - nao e mais obrigatorio anexar o comprovante de novo: o arquivo atual
-     e mantido ate o usuario remover/trocar;
-   - atividades "Aprovada" nao podem ser editadas.
-
-   - useAtividade(usuarioId, id)  (TanStack Query) busca a atividade.
-   - useAlterarAtividade()        (useMutation) salva e volta para "Em analise".
---------------------------------------------------------------------------- */
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/useAuth";
 import { useToast } from "../../contexts/useToast";
@@ -54,13 +40,11 @@ export default function EditarAtividade() {
     horas: atividade.horas ?? "",
     descricao: atividade.descricao ?? "",
     comprovante: atividade.comprovante ?? "",
-    comprovanteArquivo: atividade.comprovanteArquivo ?? "",
   };
 
   async function aoSalvar(dados) {
-    // Toda alteracao volta para conferencia da coordenacao.
-    await alterar.mutateAsync({ id, dados: { ...dados, situacao: "Em analise" } });
-    toast.sucesso("Atividade atualizada! Ela voltou para analise.");
+    await alterar.mutateAsync({ id, dados });
+    toast.sucesso("Atividade atualizada com sucesso!");
     navegar("/app/atividades");
   }
 

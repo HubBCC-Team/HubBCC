@@ -1,19 +1,10 @@
-/* ---------------------------------------------------------------------------
-   pages/atividades/AtividadesHoras.jsx
-   TELA 21 - Atividades & Horas ("/app/atividades"). Caso de uso 20.
-
-   TANSTACK QUERY:
-   - useAtividades(usuarioId, filtros) -> lista (a categoria faz parte da chave)
-   - useResumoHoras(usuarioId)         -> paineis de progresso
-   - useExcluirAtividade()             -> ao excluir, lista E resumo atualizam
-     sozinhos (os dois comecam com a chave ["atividades"]).
---------------------------------------------------------------------------- */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Trash2, FileText, Pencil, Loader2 } from "lucide-react";
 import { useAuth } from "../../contexts/useAuth";
 import { useToast } from "../../contexts/useToast";
 import { useAtividades, useResumoHoras, useExcluirAtividade } from "../../queries";
+import { obterComprovanteBase64 } from "../../service/atividadeService";
 import Cabecalho from "../../components/ui/Cabecalho";
 import Botao from "../../components/ui/Botao";
 import { SeloSituacao } from "../../components/ui/Selo";
@@ -30,6 +21,7 @@ export default function AtividadesHoras() {
   const toast = useToast();
   const [categoria, setCategoria] = useState("Todas");
   const [comprovanteAtivo, setComprovanteAtivo] = useState(null);
+  const [carregandoComprovanteId, setCarregandoComprovanteId] = useState(null);
 
   const filtros = categoria === "Todas" ? {} : { categoria };
   const atividades = useAtividades(usuario?.id, filtros);
@@ -44,14 +36,31 @@ export default function AtividadesHoras() {
     });
   }
 
-  function abrirComprovante(atividade) {
-    if (!atividade.comprovanteArquivo) {
+  async function abrirComprovante(atividade) {
+    if (
+      !atividade.temComprovante &&
+      !atividade.comprovanteUrl &&
+      !atividade.comprovanteArquivo
+    ) {
       return toast.info("Esta atividade nao possui um arquivo anexado.");
     }
-    setComprovanteAtivo(atividade);
+
+    if (atividade.comprovanteArquivo) {
+      setComprovanteAtivo(atividade);
+      return;
+    }
+
+    try {
+      setCarregandoComprovanteId(atividade.id);
+      const base64 = await obterComprovanteBase64(atividade.id);
+      setComprovanteAtivo({ ...atividade, comprovanteArquivo: base64 });
+    } catch (e) {
+      toast.erro(e.message || "Nao foi possivel carregar o comprovante.");
+    } finally {
+      setCarregandoComprovanteId(null);
+    }
   }
 
-  // Primeira carga: esqueleto da pagina inteira.
   if (atividades.isLoading || resumo.isLoading) {
     return (
       <div className="space-y-6 pt-2">
@@ -87,7 +96,6 @@ export default function AtividadesHoras() {
         </Botao>
       </Cabecalho>
 
-      {/* Paineis de resumo */}
       <div className="mb-6 grid gap-4 lg:grid-cols-3">
         <div className="cartao p-5">
           <p className="text-[11px] text-slate-500">Horas aprovadas</p>
@@ -124,7 +132,6 @@ export default function AtividadesHoras() {
         </div>
       </div>
 
-      {/* Filtro por categoria */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {CATEGORIAS.map((nome) => (
           <button
@@ -144,7 +151,6 @@ export default function AtividadesHoras() {
         {atividades.isFetching && <Loader2 size={14} className="animate-spin text-slate-400" />}
       </div>
 
-      {/* Listagem (tabela no desktop, cartoes no mobile) */}
       <div className={`cartao overflow-hidden transition-opacity ${atividades.isFetching ? "opacity-60" : ""}`}>
         {lista.length === 0 ? (
           <Vazio
@@ -223,19 +229,20 @@ export default function AtividadesHoras() {
     </>
   );
 
-  // Botoes de comprovante / editar / excluir (usados na tabela e nos cartoes).
   function acoes(item) {
     const excluindoEste = excluir.isPending && excluir.variables === item.id;
+    const carregandoEste = carregandoComprovanteId === item.id;
     return (
       <div className="flex shrink-0 gap-3 text-slate-400">
         <button
           type="button"
-          title={item.comprovante}
+          title={item.comprovante || "Ver comprovante"}
           onClick={() => abrirComprovante(item)}
-          className="transition-colors hover:text-marca-700"
+          disabled={carregandoEste}
+          className="transition-colors hover:text-marca-700 disabled:opacity-50"
           aria-label="Ver comprovante"
         >
-          <FileText size={15} />
+          {carregandoEste ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />}
         </button>
 
         {item.situacao === "Aprovada" ? (
